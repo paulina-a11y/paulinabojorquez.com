@@ -16,6 +16,7 @@ const CV_PAGES = 3;
 const STARTUP_NAME = null;
 
 const posts = [
+  { date: '2026-11-30', lang: 'EN', title: 'Is your media agency failing your B2B SaaS startup?', href: 'https://www.linkedin.com/feed/update/urn:li:share:7533283474137419776' },
   { date: '2026-11-27', lang: 'EN', title: 'In order to go fast, first you need to go deep', href: 'https://www.linkedin.com/feed/update/urn:li:share:7532175392644837376' },
   { date: '2026-11-20', lang: 'EN', title: "I'm partnering with an entrepreneur (GTM for an AI product)", href: 'https://lnkd.in/p/gQSSEPNj' },
   { date: '2026-11-10', lang: 'EN', title: 'Why would you take a paid media manager course if you can just create a media manager agent?', href: 'https://www.linkedin.com/feed/update/urn:li:share:7526016555047014402' },
