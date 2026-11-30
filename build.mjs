@@ -173,10 +173,11 @@ function page(lang) {
   const t = T[lang];
   const url = `${SITE}/${lang}/`;
   const cvMail = `mailto:?subject=${encodeURIComponent(t.cvMailSubject)}&body=${encodeURIComponent(`${t.cvMailBody}\n${SITE}${CV_URL}`)}`;
+  const ogAlt = lang === 'en' ? 'Paulina Bojórquez — Product, GTM & Business Operations. paulinabojorquez.com' : 'Paulina Bojórquez — Producto, GTM y operaciones de negocio. paulinabojorquez.com';
   const iconOrder = ['about', 'impact', 'experience', 'building', 'writing', 'skills', 'book', 'cv'];
   const person = {
     '@context': 'https://schema.org', '@type': 'Person', name: 'Paulina Bojórquez', url: SITE,
-    image: `${SITE}/img/paulina.jpg`, jobTitle: 'Product, GTM & Business Operations',
+    image: `${SITE}/img/paulina-lofi.png`, jobTitle: 'Product, GTM & Business Operations',
     address: { '@type': 'PostalAddress', addressLocality: 'Ensenada', addressRegion: 'Baja California', addressCountry: 'MX' },
     alumniOf: ['CETYS Universidad', 'Universidad Autónoma de Baja California'],
     knowsLanguage: ['es', 'en'], sameAs: [LINKEDIN, GITHUB]
@@ -202,9 +203,21 @@ setTimeout(function () { var c = document.documentElement.classList; if (!c.cont
 <meta property="og:title" content="${esc(t.title)}">
 <meta property="og:description" content="${esc(t.description)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/img/og.png">
+<meta property="og:site_name" content="Paulina Bojórquez">
+<meta property="og:image" content="${SITE}/img/og.png?v=2">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(ogAlt)}">
 <meta property="og:locale" content="${lang === 'en' ? 'en_US' : 'es_MX'}">
+<meta property="og:locale:alternate" content="${lang === 'en' ? 'es_MX' : 'en_US'}">
+<meta property="profile:first_name" content="Paulina">
+<meta property="profile:last_name" content="Bojórquez">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(t.title)}">
+<meta name="twitter:description" content="${esc(t.description)}">
+<meta name="twitter:image" content="${SITE}/img/og.png?v=2">
+<meta name="twitter:image:alt" content="${esc(ogAlt)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
