@@ -175,7 +175,7 @@ function page(lang) {
   const iconOrder = ['about', 'impact', 'experience', 'building', 'writing', 'skills', 'book', 'cv'];
   const person = {
     '@context': 'https://schema.org', '@type': 'Person', name: 'Paulina Bojórquez', url: SITE,
-    image: `${SITE}/img/paulina.jpg`, jobTitle: 'Product, GTM & Business Operations',
+    image: `${SITE}/img/paulina-lofi.png`, jobTitle: 'Product, GTM & Business Operations',
     address: { '@type': 'PostalAddress', addressLocality: 'Ensenada', addressRegion: 'Baja California', addressCountry: 'MX' },
     alumniOf: ['CETYS Universidad', 'Universidad Autónoma de Baja California'],
     knowsLanguage: ['es', 'en'], sameAs: [LINKEDIN, GITHUB]
@@ -201,7 +201,7 @@ setTimeout(function () { var c = document.documentElement.classList; if (!c.cont
 <meta property="og:title" content="${esc(t.title)}">
 <meta property="og:description" content="${esc(t.description)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/img/og.png">
+<meta property="og:image" content="${SITE}/img/og.png?v=2">
 <meta property="og:locale" content="${lang === 'en' ? 'en_US' : 'es_MX'}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
