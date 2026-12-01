@@ -48,7 +48,7 @@
     if (!s.running) {
       const d = root.dataset;
       msg.querySelector('strong').textContent = s.won ? 'you win · ' + s.score : s.over ? d.msgOver + ' · ' + s.score : s.started ? d.msgPaused : d.msgStart;
-      msg.querySelector('span').textContent = s.over ? d.msgOverSub : d.msgStartSub;
+      msg.querySelector('span').textContent = s.over ? d.msgOverSub : s.started ? d.msgPausedSub : d.msgStartSub;
     }
     toggleBtn.textContent = s.running ? '❚❚' : '▶';
     toggleBtn.setAttribute('aria-label', s.running ? root.dataset.pause : root.dataset.play);

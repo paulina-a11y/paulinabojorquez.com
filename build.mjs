@@ -34,7 +34,7 @@ const T = {
     contact: 'Get in touch', book: 'Book a call', download: 'Download CV',
     nav: { about: 'About me', impact: 'Impact', experience: 'Experience', building: 'Building', writing: 'Writing', skills: 'Skills', book: 'Book a call', cv: 'cv.pdf', snake: 'snake.exe' },
     files: { about: 'about-me.txt', impact: 'impact/', experience: 'experience/', building: 'building/', writing: 'writing/', skills: 'skills-and-education.txt', book: 'book-a-call.ics', cv: 'cv.pdf', snake: 'snake.exe' },
-    snake: { score: 'score', best: 'best', board: 'Snake game board. Use the arrow keys or WASD to move, space to pause.', start: 'snake.exe', startSub: 'press ▶ or an arrow key to start', paused: 'paused', over: 'game over', overSub: 'press ▶ or an arrow key to play again', help: 'arrows / WASD to move · space to pause', up: 'Up', down: 'Down', left: 'Left', right: 'Right', play: 'Play', pause: 'Pause' },
+    snake: { score: 'score', best: 'best', board: 'Snake game board. Use the arrow keys or WASD to move, space to pause.', start: 'snake.exe', startSub: 'press ▶ or an arrow key to start', paused: 'paused', pausedSub: 'press ▶ or an arrow key to resume', over: 'game over', overSub: 'press ▶ or an arrow key to play again', help: 'arrows / WASD to move · space to pause', up: 'Up', down: 'Down', left: 'Left', right: 'Right', play: 'Play', pause: 'Pause' },
     hint: 'Click an icon to open it.', close: 'Close window', replay: 'Replay photo loading', loading: 'loading paulina.jpg…',
     hi: "Hi, I'm Paulina.",
     headline: 'Product, GTM & Business Operations · B2B SaaS · Applied AI',
@@ -94,7 +94,7 @@ const T = {
     contact: 'Escríbeme', book: 'Agenda conmigo', download: 'Descargar CV',
     nav: { about: 'Sobre mí', impact: 'Impacto', experience: 'Experiencia', building: 'En curso', writing: 'Escritos', skills: 'Skills', book: 'Agenda', cv: 'cv.pdf', snake: 'snake.exe' },
     files: { about: 'sobre-mi.txt', impact: 'impacto/', experience: 'experiencia/', building: 'en-curso/', writing: 'escritos/', skills: 'skills-y-educacion.txt', book: 'agenda.ics', cv: 'cv.pdf', snake: 'snake.exe' },
-    snake: { score: 'puntos', best: 'récord', board: 'Tablero del juego de la viborita. Usa las flechas o WASD para moverte y espacio para pausar.', start: 'snake.exe', startSub: 'presiona ▶ o una flecha para empezar', paused: 'en pausa', over: 'game over', overSub: 'presiona ▶ o una flecha para jugar otra vez', help: 'flechas / WASD para moverte · espacio para pausar', up: 'Arriba', down: 'Abajo', left: 'Izquierda', right: 'Derecha', play: 'Jugar', pause: 'Pausar' },
+    snake: { score: 'puntos', best: 'récord', board: 'Tablero del juego de la viborita. Usa las flechas o WASD para moverte y espacio para pausar.', start: 'snake.exe', startSub: 'presiona ▶ o una flecha para empezar', paused: 'en pausa', pausedSub: 'presiona ▶ o una flecha para seguir', over: 'game over', overSub: 'presiona ▶ o una flecha para jugar otra vez', help: 'flechas / WASD para moverte · espacio para pausar', up: 'Arriba', down: 'Abajo', left: 'Izquierda', right: 'Derecha', play: 'Jugar', pause: 'Pausar' },
     hint: 'Haz clic en un ícono para abrirlo.', close: 'Cerrar ventana', replay: 'Repetir la carga de la foto', loading: 'cargando paulina.jpg…',
     hi: 'Hola, soy Paulina.',
     headline: 'Producto, GTM y operaciones · B2B SaaS · IA aplicada',
@@ -290,7 +290,7 @@ ${win('cv', t, `<div class="toolbar">
     <a class="tool" href="${CV_URL}" target="_blank" rel="noopener">${esc(t.cvOpen)}</a>
   </div>
   <div class="viewer" tabindex="0" role="region" aria-label="${esc(t.cvViewer)}">${Array.from({ length: CV_PAGES }, (_, i) => `<img class="page" src="/cv/page-${i + 1}.webp" alt="${esc(`${t.cvPage} ${i + 1} ${t.cvOf} ${CV_PAGES}`)}" width="1224" height="1584" loading="lazy">`).join('')}</div>`)}
-${win('snake', t, `<div class="snake" data-msg-start="${esc(t.snake.start)}" data-msg-start-sub="${esc(t.snake.startSub)}" data-msg-paused="${esc(t.snake.paused)}" data-msg-over="${esc(t.snake.over)}" data-msg-over-sub="${esc(t.snake.overSub)}" data-play="${esc(t.snake.play)}" data-pause="${esc(t.snake.pause)}">
+${win('snake', t, `<div class="snake" data-msg-start="${esc(t.snake.start)}" data-msg-start-sub="${esc(t.snake.startSub)}" data-msg-paused="${esc(t.snake.paused)}" data-msg-paused-sub="${esc(t.snake.pausedSub)}" data-msg-over="${esc(t.snake.over)}" data-msg-over-sub="${esc(t.snake.overSub)}" data-play="${esc(t.snake.play)}" data-pause="${esc(t.snake.pause)}">
     <div class="snake-score"><span>${esc(t.snake.score)} <b data-score>0</b></span><span>${esc(t.snake.best)} <b data-best>0</b></span></div>
     <div class="snake-board" tabindex="0" role="application" aria-label="${esc(t.snake.board)}">
       <canvas width="360" height="360"></canvas>
