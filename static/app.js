@@ -13,7 +13,9 @@
     // the booking calendar only loads when its window is opened
     const cal = id === 'book' && document.querySelector('.calendar[data-src]:not([src])');
     if (cal) cal.src = cal.dataset.src;
-    if (focus && id) document.getElementById(id).querySelector('h2').focus();
+    if (id !== 'snake' && window.snakeGame) window.snakeGame.pause();
+    if (focus && id === 'snake' && window.snakeGame) window.snakeGame.focus();
+    else if (focus && id) document.getElementById(id).querySelector('h2').focus();
   }
 
   icons.forEach((icon) => icon.addEventListener('click', (e) => {

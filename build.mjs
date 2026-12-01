@@ -32,8 +32,9 @@ const T = {
     title: 'Paulina Bojórquez — Product, GTM & Business Operations',
     description: 'Paulina Bojórquez: 14 years in B2B connecting business, customers and technical delivery. Product, GTM and business operations, hands-on with applied AI. Remote from Ensenada, Mexico.',
     contact: 'Get in touch', book: 'Book a call', download: 'Download CV',
-    nav: { about: 'About me', impact: 'Impact', experience: 'Experience', building: 'Building', writing: 'Writing', skills: 'Skills', book: 'Book a call', cv: 'cv.pdf' },
-    files: { about: 'about-me.txt', impact: 'impact/', experience: 'experience/', building: 'building/', writing: 'writing/', skills: 'skills-and-education.txt', book: 'book-a-call.ics', cv: 'cv.pdf' },
+    nav: { about: 'About me', impact: 'Impact', experience: 'Experience', building: 'Building', writing: 'Writing', skills: 'Skills', book: 'Book a call', cv: 'cv.pdf', snake: 'snake.exe' },
+    files: { about: 'about-me.txt', impact: 'impact/', experience: 'experience/', building: 'building/', writing: 'writing/', skills: 'skills-and-education.txt', book: 'book-a-call.ics', cv: 'cv.pdf', snake: 'snake.exe' },
+    snake: { score: 'score', best: 'best', board: 'Snake game board. Use the arrow keys or WASD to move, space to pause.', start: 'snake.exe', startSub: 'press ▶ or an arrow key to start', paused: 'paused', over: 'game over', overSub: 'press ▶ or an arrow key to play again', help: 'arrows / WASD to move · space to pause', up: 'Up', down: 'Down', left: 'Left', right: 'Right', play: 'Play', pause: 'Pause' },
     hint: 'Click an icon to open it.', close: 'Close window', replay: 'Replay photo loading', loading: 'loading paulina.jpg…',
     hi: "Hi, I'm Paulina.",
     headline: 'Product, GTM & Business Operations · B2B SaaS · Applied AI',
@@ -91,8 +92,9 @@ const T = {
     title: 'Paulina Bojórquez — Producto, GTM y operaciones de negocio',
     description: 'Paulina Bojórquez: 14 años en B2B conectando negocio, clientes y entrega técnica. Producto, GTM y operaciones, con IA aplicada. Remoto desde Ensenada, México.',
     contact: 'Escríbeme', book: 'Agenda conmigo', download: 'Descargar CV',
-    nav: { about: 'Sobre mí', impact: 'Impacto', experience: 'Experiencia', building: 'En curso', writing: 'Escritos', skills: 'Skills', book: 'Agenda', cv: 'cv.pdf' },
-    files: { about: 'sobre-mi.txt', impact: 'impacto/', experience: 'experiencia/', building: 'en-curso/', writing: 'escritos/', skills: 'skills-y-educacion.txt', book: 'agenda.ics', cv: 'cv.pdf' },
+    nav: { about: 'Sobre mí', impact: 'Impacto', experience: 'Experiencia', building: 'En curso', writing: 'Escritos', skills: 'Skills', book: 'Agenda', cv: 'cv.pdf', snake: 'snake.exe' },
+    files: { about: 'sobre-mi.txt', impact: 'impacto/', experience: 'experiencia/', building: 'en-curso/', writing: 'escritos/', skills: 'skills-y-educacion.txt', book: 'agenda.ics', cv: 'cv.pdf', snake: 'snake.exe' },
+    snake: { score: 'puntos', best: 'récord', board: 'Tablero del juego de la viborita. Usa las flechas o WASD para moverte y espacio para pausar.', start: 'snake.exe', startSub: 'presiona ▶ o una flecha para empezar', paused: 'en pausa', over: 'game over', overSub: 'presiona ▶ o una flecha para jugar otra vez', help: 'flechas / WASD para moverte · espacio para pausar', up: 'Arriba', down: 'Abajo', left: 'Izquierda', right: 'Derecha', play: 'Jugar', pause: 'Pausar' },
     hint: 'Haz clic en un ícono para abrirlo.', close: 'Cerrar ventana', replay: 'Repetir la carga de la foto', loading: 'cargando paulina.jpg…',
     hi: 'Hola, soy Paulina.',
     headline: 'Producto, GTM y operaciones · B2B SaaS · IA aplicada',
@@ -148,6 +150,7 @@ const T = {
 };
 
 const ICONS = {
+  snake: `<svg viewBox="0 0 52 52" aria-hidden="true"><ellipse cx="26" cy="48" rx="18" ry="2.6" fill="#000" opacity="0.18"/><rect x="7" y="6" width="38" height="38" rx="6" fill="#D7F26B" stroke="#2A2522"/><g fill="#2A2522"><rect x="13" y="30" width="5" height="5"/><rect x="18" y="30" width="5" height="5"/><rect x="23" y="30" width="5" height="5"/><rect x="23" y="25" width="5" height="5"/><rect x="23" y="20" width="5" height="5"/><rect x="28" y="20" width="5" height="5"/></g><rect x="33" y="20" width="5" height="5" fill="#17181C"/><rect x="34" y="12" width="4" height="4" fill="#1F6F6B"/></svg>`,
   about: `<svg viewBox="0 0 52 52" aria-hidden="true"><defs><radialGradient id="ia1" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#FFE9D2"/><stop offset="1" stop-color="#E0A07A"/></radialGradient><radialGradient id="ia2" cx="0.35" cy="0.25" r="0.9"><stop offset="0" stop-color="#7FE0CF"/><stop offset="1" stop-color="#1F6F6B"/></radialGradient><linearGradient id="ia3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A65A2E"/><stop offset="1" stop-color="#5A2A14"/></linearGradient></defs><ellipse cx="26" cy="48" rx="17" ry="2.8" fill="#000" opacity="0.18"/><path d="M14 21c0-8 5-13 12-13s12 5 12 13c0 6 2 9 3 13-3 1-6 0-7-3l-1-7H20l-1 7c-1 3-4 4-7 3 1-4 2-7 2-13z" fill="url(#ia3)" stroke="#2A2522" stroke-width="0.9" stroke-linejoin="round"/><path d="M11 46c0-9 6-15 15-15s15 6 15 15z" fill="url(#ia2)" stroke="#2A2522" stroke-width="1" stroke-linejoin="round"/><path d="M16 38c2-3 5-4.5 8-5" stroke="#FFF" stroke-width="2" stroke-linecap="round" opacity="0.6"/><circle cx="26" cy="21" r="9" fill="url(#ia1)" stroke="#2A2522" stroke-width="0.9"/><path d="M17 19c1-6 5-9 9-9s8 3 9 9c-3-3-6-4.5-9-4.5S20 16 17 19z" fill="url(#ia3)" stroke="#2A2522" stroke-width="0.8" stroke-linejoin="round"/><ellipse cx="22.5" cy="17" rx="2.6" ry="1.6" fill="#FFF" opacity="0.55"/></svg>`,
   impact: `<svg viewBox="0 0 52 52" aria-hidden="true"><defs><linearGradient id="ib1" x1="0" x2="1"><stop offset="0" stop-color="#7FD8C6"/><stop offset="1" stop-color="#2F9483"/></linearGradient><linearGradient id="ib2" x1="0" x2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#D9A21E"/></linearGradient><linearGradient id="ib3" x1="0" x2="1"><stop offset="0" stop-color="#FF8E73"/><stop offset="1" stop-color="#C23A22"/></linearGradient></defs><ellipse cx="27" cy="46.5" rx="20" ry="3" fill="#000" opacity="0.18"/><path d="M6 44h38" stroke="#2A2522" stroke-width="1.2"/><rect x="10" y="28" width="8" height="16" fill="url(#ib1)" stroke="#2A2522" stroke-width="0.8"/><path d="M10 28l4-3h8l-4 3z" fill="#B8F0E4" stroke="#2A2522" stroke-width="0.8" stroke-linejoin="round"/><path d="M18 28l4-3v16l-4 3z" fill="#1F6A5E" stroke="#2A2522" stroke-width="0.8" stroke-linejoin="round"/><rect x="21" y="20" width="8" height="24" fill="url(#ib2)" stroke="#2A2522" stroke-width="0.8"/><path d="M21 20l4-3h8l-4 3z" fill="#FFF1C2" stroke="#2A2522" stroke-width="0.8" stroke-linejoin="round"/><path d="M29 20l4-3v24l-4 3z" fill="#A87A10" stroke="#2A2522" stroke-width="0.8" stroke-linejoin="round"/><rect x="32" y="11" width="8" height="33" fill="url(#ib3)" stroke="#2A2522" stroke-width="0.8"/><path d="M32 11l4-3h8l-4 3z" fill="#FFC4B5" stroke="#2A2522" stroke-width="0.8" stroke-linejoin="round"/><path d="M40 11l4-3v33l-4 3z" fill="#8E2614" stroke="#2A2522" stroke-width="0.8" stroke-linejoin="round"/></svg>`,
   experience: `<svg viewBox="0 0 52 52" aria-hidden="true"><defs><linearGradient id="ic1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C98A52"/><stop offset="1" stop-color="#7A4620"/></linearGradient><linearGradient id="ic2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0A8"/><stop offset="1" stop-color="#C99A1C"/></linearGradient></defs><ellipse cx="26" cy="47" rx="21" ry="3" fill="#000" opacity="0.18"/><path d="M19 16v-4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4" fill="none" stroke="#2A2522" stroke-width="3"/><path d="M19 16v-4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4" fill="none" stroke="#8A5530" stroke-width="1.6"/><rect x="5" y="16" width="42" height="28" rx="4" fill="url(#ic1)" stroke="#2A2522"/><path d="M7 19h38" stroke="#E7B788" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/><path d="M5 28h42" stroke="#5A3214" stroke-width="1.2"/><rect x="22" y="25" width="8" height="7" rx="1" fill="url(#ic2)" stroke="#2A2522" stroke-width="0.8"/></svg>`,
@@ -242,6 +245,7 @@ setTimeout(function () { var c = document.documentElement.classList; if (!c.cont
 ${iconOrder.map((id) => `    <a class="icon" href="#${id}" data-open="${id}">${ICONS[id]}<span>${esc(t.nav[id])}</span></a>`).join('\n')}
     <a class="icon" href="${LINKEDIN}" target="_blank" rel="noopener">${ICONS.linkedin}<span>LinkedIn ↗</span></a>
     <a class="icon" href="${GITHUB}" target="_blank" rel="noopener">${ICONS.github}<span>GitHub ↗</span></a>
+    <a class="icon" href="#snake" data-open="snake">${ICONS.snake}<span>${esc(t.nav.snake)}</span></a>
   </nav>
   <div class="stage">
     <p class="hint" hidden>${esc(t.hint)}</p>
@@ -286,11 +290,25 @@ ${win('cv', t, `<div class="toolbar">
     <a class="tool" href="${CV_URL}" target="_blank" rel="noopener">${esc(t.cvOpen)}</a>
   </div>
   <div class="viewer" tabindex="0" role="region" aria-label="${esc(t.cvViewer)}">${Array.from({ length: CV_PAGES }, (_, i) => `<img class="page" src="/cv/page-${i + 1}.webp" alt="${esc(`${t.cvPage} ${i + 1} ${t.cvOf} ${CV_PAGES}`)}" width="1224" height="1584" loading="lazy">`).join('')}</div>`)}
+${win('snake', t, `<div class="snake" data-msg-start="${esc(t.snake.start)}" data-msg-start-sub="${esc(t.snake.startSub)}" data-msg-paused="${esc(t.snake.paused)}" data-msg-over="${esc(t.snake.over)}" data-msg-over-sub="${esc(t.snake.overSub)}" data-play="${esc(t.snake.play)}" data-pause="${esc(t.snake.pause)}">
+    <div class="snake-score"><span>${esc(t.snake.score)} <b data-score>0</b></span><span>${esc(t.snake.best)} <b data-best>0</b></span></div>
+    <div class="snake-board" tabindex="0" role="application" aria-label="${esc(t.snake.board)}">
+      <canvas width="360" height="360"></canvas>
+      <div class="snake-msg"><strong></strong><span></span></div>
+    </div>
+    <div class="snake-pad">
+      <span></span><button class="pad" type="button" data-dir="U" aria-label="${esc(t.snake.up)}">↑</button><span></span>
+      <button class="pad" type="button" data-dir="L" aria-label="${esc(t.snake.left)}">←</button><button class="pad" type="button" data-toggle aria-label="${esc(t.snake.play)}">▶</button><button class="pad" type="button" data-dir="R" aria-label="${esc(t.snake.right)}">→</button>
+      <span></span><button class="pad" type="button" data-dir="D" aria-label="${esc(t.snake.down)}">↓</button><span></span>
+    </div>
+    <p class="snake-help">${esc(t.snake.help)}</p>
+  </div>`)}
   </div>
 </main>
 <footer>
   <nav aria-label="Contact"><a href="mailto:${EMAIL}">email</a><a href="${LINKEDIN}" target="_blank" rel="noopener">linkedin</a><a href="${GITHUB}" target="_blank" rel="noopener">github</a><a href="/${t.other}/" hreflang="${t.other}">${t.other === 'es' ? 'Español' : 'English'}</a></nav>
 </footer>
+<script src="/snake.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>
