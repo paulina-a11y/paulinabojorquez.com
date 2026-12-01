@@ -125,6 +125,24 @@ h1 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 46px; li
 .viewer { max-height: 75vh; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 16px; background: #8C8F88; }
 .page { display: block; width: 100%; max-width: 680px; height: auto; background: #FFFFFF; box-shadow: 2px 2px 0 rgba(42, 37, 34, .6); }
 
+/* snake.exe (needs JavaScript, so it stays hidden without it) */
+html:not(.js) #snake, html:not(.js) [data-open="snake"] { display: none; }
+.snake { display: flex; flex-direction: column; align-items: center; gap: 16px; font-family: var(--mono); }
+.snake-score { display: flex; justify-content: space-between; width: 100%; max-width: 364px; font-size: 13px; }
+.snake-score b { font-weight: 600; }
+.snake-board { position: relative; width: 100%; max-width: 364px; border: 2px solid var(--edge); background: var(--lime); }
+.snake-board:focus-visible { outline: 2px dotted var(--ink); outline-offset: 3px; }
+.snake-board canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.snake-msg { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; background: rgba(215, 242, 107, .85); text-align: center; color: var(--ink); }
+.snake-msg[hidden] { display: none; }
+.snake-msg strong { font-size: 20px; font-weight: 600; }
+.snake-msg span { font-size: 13px; }
+.snake-pad { display: grid; grid-template-columns: repeat(3, 52px); gap: 6px; }
+.pad { width: 52px; height: 52px; padding: 0; background: #E4E1DA; color: var(--edge); font: 600 20px var(--mono); border: 2px solid; border-color: #FFFFFF #6B6B6B #6B6B6B #FFFFFF; box-shadow: 1px 1px 0 var(--edge); touch-action: manipulation; }
+.pad:active { border-color: #6B6B6B #FFFFFF #FFFFFF #6B6B6B; }
+.snake-help { margin: 0; font-size: 12px; color: var(--muted); text-align: center; }
+@media (hover: none) { .snake-help { display: none; } }
+
 footer { padding: 12px 24px; font-family: var(--mono); font-size: 11px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 footer nav { display: flex; gap: 16px; }
 
