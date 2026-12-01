@@ -125,7 +125,8 @@ h1 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 46px; li
 .viewer { max-height: 75vh; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 16px; background: #8C8F88; }
 .page { display: block; width: 100%; max-width: 680px; height: auto; background: #FFFFFF; box-shadow: 2px 2px 0 rgba(42, 37, 34, .6); }
 
-/* snake.exe */
+/* snake.exe (needs JavaScript, so it stays hidden without it) */
+html:not(.js) #snake, html:not(.js) [data-open="snake"] { display: none; }
 .snake { display: flex; flex-direction: column; align-items: center; gap: 16px; font-family: var(--mono); }
 .snake-score { display: flex; justify-content: space-between; width: 100%; max-width: 364px; font-size: 13px; }
 .snake-score b { font-weight: 600; }

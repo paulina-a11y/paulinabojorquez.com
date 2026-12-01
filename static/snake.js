@@ -47,7 +47,7 @@
     msg.hidden = s.running;
     if (!s.running) {
       const d = root.dataset;
-      msg.querySelector('strong').textContent = s.over ? d.msgOver + ' · ' + s.score : s.started ? d.msgPaused : d.msgStart;
+      msg.querySelector('strong').textContent = s.won ? 'you win · ' + s.score : s.over ? d.msgOver + ' · ' + s.score : s.started ? d.msgPaused : d.msgStart;
       msg.querySelector('span').textContent = s.over ? d.msgOverSub : d.msgStartSub;
     }
     toggleBtn.textContent = s.running ? '❚❚' : '▶';
@@ -67,16 +67,24 @@
     if (head.x < 0 || head.y < 0 || head.x >= N || head.y >= N || body.some((p) => p.x === head.x && p.y === head.y)) {
       stop();
       s.over = true;
-      if (s.score > best) {
-        best = s.score;
-        try { localStorage.setItem('snake-best', String(best)); } catch (e) { /* storage blocked */ }
-      }
+      saveBest();
       draw();
       return;
     }
     s.snake = [head, ...body];
-    if (eats) { s.score += 1; s.food = placeFood(); }
+    if (eats) {
+      s.score += 1;
+      s.food = placeFood();
+      // the snake filled the board: that's a win
+      if (!s.food) { stop(); s.over = true; s.won = true; saveBest(); draw(); return; }
+    }
     draw();
+  }
+
+  function saveBest() {
+    if (s.score <= best) return;
+    best = s.score;
+    try { localStorage.setItem('snake-best', String(best)); } catch (e) { /* storage blocked */ }
   }
 
   function stop() { clearInterval(timer); timer = null; s.running = false; }
@@ -96,6 +104,7 @@
   }
 
   board.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === ' ') { e.preventDefault(); toggle(); return; }
     const d = KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key];
     if (d) { e.preventDefault(); turn(d); }

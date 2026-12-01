@@ -14,7 +14,8 @@
     const cal = id === 'book' && document.querySelector('.calendar[data-src]:not([src])');
     if (cal) cal.src = cal.dataset.src;
     if (id !== 'snake' && window.snakeGame) window.snakeGame.pause();
-    if (focus && id === 'snake' && window.snakeGame) window.snakeGame.focus();
+    // the board takes focus so arrow keys play instead of scrolling, also when opened from #snake
+    if (id === 'snake' && window.snakeGame) window.snakeGame.focus();
     else if (focus && id) document.getElementById(id).querySelector('h2').focus();
   }
 
