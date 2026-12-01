@@ -47,7 +47,7 @@
     msg.hidden = s.running;
     if (!s.running) {
       const d = root.dataset;
-      msg.querySelector('strong').textContent = s.won ? 'you win · ' + s.score : s.over ? d.msgOver + ' · ' + s.score : s.started ? d.msgPaused : d.msgStart;
+      msg.querySelector('strong').textContent = s.won ? d.msgWon + ' · ' + s.score : s.over ? d.msgOver + ' · ' + s.score : s.started ? d.msgPaused : d.msgStart;
       msg.querySelector('span').textContent = s.over ? d.msgOverSub : s.started ? d.msgPausedSub : d.msgStartSub;
     }
     toggleBtn.textContent = s.running ? '❚❚' : '▶';
