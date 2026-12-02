@@ -140,9 +140,13 @@
       try { localStorage.setItem('snake-best', String(localBest)); } catch (e) { /* storage blocked */ }
     }
     render();
-    // a short lock so the key held when you crashed doesn't restart the game
+    // a short lock so the key held when you crashed doesn't restart the game; meanwhile refresh
+    // the top 10, since other people may have played since the window opened
     clearTimeout(lock);
-    lock = setTimeout(() => {
+    const refreshed = s.score > 0 ? load() : Promise.resolve();
+    const wait = new Promise((resolve) => { lock = setTimeout(resolve, LOCK); });
+    Promise.all([refreshed, wait]).then(() => {
+      if (phase !== 'over') return;
       const r = rankFor(s.score);
       if (r) {
         phase = 'enter';
@@ -155,7 +159,7 @@
         overReady = true;
         render();
       }
-    }, LOCK);
+    });
   }
 
   function start() {

@@ -11,20 +11,24 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), {
   headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }
 });
 
-async function top(store) {
+async function sortedKeys(store) {
   const { blobs } = await store.list({ prefix: 's/' });
-  const keys = blobs.map((b) => b.key).sort().slice(0, TOP);
-  const rows = await Promise.all(keys.map(async (key) => {
+  return blobs.map((b) => b.key).sort();
+}
+
+async function top(store, keys) {
+  const rows = await Promise.all(keys.slice(0, TOP).map(async (key) => {
     const meta = await store.getMetadata(key);
-    return meta && meta.metadata && meta.metadata.name ? { name: meta.metadata.name, score: scoreFromKey(key) } : null;
+    return meta && meta.metadata && meta.metadata.name ? { key, name: meta.metadata.name, score: scoreFromKey(key) } : null;
   }));
   return rows.filter(Boolean);
 }
+const pub = (rows) => rows.map(({ name, score }) => ({ name, score }));
 
 export default async (req) => {
   const store = getStore({ name: 'snake-leaderboard', consistency: 'strong' });
 
-  if (req.method === 'GET') return json({ top: await top(store) });
+  if (req.method === 'GET') return json({ top: pub(await top(store, await sortedKeys(store))) });
   if (req.method !== 'POST') return json({ error: 'method' }, 405);
 
   let body;
@@ -39,9 +43,12 @@ export default async (req) => {
 
   const key = keyFor(score);
   await store.set(key, '', { metadata: { name, at: new Date().toISOString() } });
-  const board = await top(store);
-  const rank = board.findIndex((r) => r.name === name && r.score === score) + 1;
-  return json({ top: board, rank: rank || null });
+  const keys = await sortedKeys(store);
+  // only the top 10 is ever shown, so drop everything below it to keep the store small
+  await Promise.all(keys.slice(TOP).map((k) => store.delete(k)));
+  const board = await top(store, keys);
+  const rank = board.findIndex((r) => r.key === key) + 1;
+  return json({ top: pub(board), rank: rank || null });
 };
 
 export const config = {
