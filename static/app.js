@@ -15,7 +15,7 @@
     if (cal) cal.src = cal.dataset.src;
     if (id !== 'snake' && window.snakeGame) window.snakeGame.pause();
     // the board takes focus so arrow keys play instead of scrolling, also when opened from #snake
-    if (id === 'snake' && window.snakeGame) window.snakeGame.focus();
+    if (id === 'snake' && window.snakeGame) window.snakeGame.open();
     else if (focus && id) document.getElementById(id).querySelector('h2').focus();
   }
 
