@@ -10,6 +10,9 @@
   const form = screens.enter;
   const nick = form.querySelector('input');
   const startBtn = root.querySelector('[data-start]');
+  const musicBtn = root.querySelector('[data-music]');
+  const fullBtn = root.querySelector('[data-full]');
+  const audio = window.snakeAudio || { isOn: () => false, setOn() {}, unlock: () => Promise.resolve(), startMusic() {}, stopMusic() {}, sfx() {} };
   const all = (sel) => root.querySelectorAll(sel);
   const N = 20, C = 16, STEP = 130, LOCK = 1100, API = '/api/leaderboard';
   const COLORS = { bg: '#17181C', grid: '#1D1F24', head: '#EEF0EA', body: '#5FBFB5', food: '#FF7A5C' };
@@ -70,6 +73,11 @@
     all('[data-hi-name]').forEach((el) => { el.textContent = top && top[0] ? top[0].name : '---'; });
     screens.over.querySelector('[data-ready]').hidden = !overReady;
     startBtn.textContent = phase === 'play' ? 'PAUSE' : 'START';
+    musicBtn.textContent = audio.isOn() ? '♪ MUSIC ON' : '♪ MUSIC OFF';
+    musicBtn.setAttribute('aria-pressed', String(audio.isOn()));
+    musicBtn.classList.toggle('on', audio.isOn());
+    fullBtn.textContent = isFull() ? '✕ ESC' : '⛶ FULL SCREEN';
+    fullBtn.setAttribute('aria-pressed', String(isFull()));
   }
 
   function renderList() {
@@ -118,6 +126,7 @@
     s.snake = [head, ...body];
     if (eats) {
       s.score += 1;
+      audio.sfx('eat');
       s.food = placeFood();
       if (!s.food) { gameOver(); return; }
     }
@@ -133,6 +142,9 @@
 
   function gameOver() {
     stopClock();
+    audio.stopMusic();
+    audio.sfx('crash');
+    audio.sfx('over');
     phase = 'over';
     overReady = false;
     if (s.score > localBest) {
@@ -168,12 +180,14 @@
     resumedAt = Date.now();
     clearInterval(timer);
     timer = setInterval(tick, STEP);
+    audio.startMusic();
     render();
     board.focus();
   }
   function pause() {
     if (phase !== 'play') return;
     stopClock();
+    audio.stopMusic();
     phase = 'pause';
     render();
   }
@@ -231,18 +245,52 @@
     // typing a name, or pressing a form button, is not playing
     if (e.target !== board) return;
     if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); pressStart(); return; }
+    if (e.key === 'm' || e.key === 'M') { e.preventDefault(); toggleMusic(); return; }
+    if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFull(); return; }
     const d = KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key];
     if (d) { e.preventDefault(); turn(d); }
   });
   root.querySelectorAll('[data-dir]').forEach((b) => b.addEventListener('click', () => turn(b.dataset.dir)));
   startBtn.addEventListener('click', pressStart);
+
+  function toggleMusic() {
+    audio.setOn(!audio.isOn());
+    if (audio.isOn() && phase === 'play') audio.startMusic();
+    render();
+  }
+  // full screen: the Fullscreen API where there is one, otherwise (iPhone) a fixed overlay;
+  // the .is-full class drives the layout in both cases
+  function isFull() { return root.classList.contains('is-full'); }
+  function setFull(v) {
+    root.classList.toggle('is-full', v);
+    document.documentElement.classList.toggle('snake-full', v);
+    render();
+    if (phase !== 'enter') board.focus();
+  }
+  function toggleFull() {
+    if (isFull()) {
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      setFull(false);
+    } else {
+      if (root.requestFullscreen) root.requestFullscreen().catch(() => {});
+      setFull(true);
+    }
+  }
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && isFull()) setFull(false); });
+  // Esc leaves the overlay version too (the browser handles it for the real full screen)
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isFull() && !document.fullscreenElement) setFull(false); });
+  musicBtn.addEventListener('click', toggleMusic);
+  fullBtn.addEventListener('click', toggleFull);
+  // with sound on from an earlier visit, the first START or arrow is the gesture that unlocks audio
+  startBtn.addEventListener('pointerdown', () => audio.unlock());
+  board.addEventListener('keydown', () => audio.unlock());
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
 
   fresh();
   render();
   let loaded = false;
   window.snakeGame = {
-    pause,
+    pause: () => { pause(); if (isFull()) toggleFull(); },
     // the leaderboard is only fetched once someone opens the game
     open: () => { if (!loaded) { loaded = true; load(); } if (phase !== 'enter') board.focus(); }
   };

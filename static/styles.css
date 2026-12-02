@@ -158,6 +158,21 @@ html:not(.js) #snake, html:not(.js) [data-open="snake"] { display: none; }
 .pad { min-width: 48px; height: 44px; padding: 0 10px; background: #E4E1DA; color: var(--edge); font: 600 16px var(--mono); border: 2px solid; border-color: #FFFFFF #6B6B6B #6B6B6B #FFFFFF; box-shadow: 1px 1px 0 var(--edge); touch-action: manipulation; }
 .pad:active { border-color: #6B6B6B #FFFFFF #FFFFFF #6B6B6B; }
 .pad-start { font: 10px var(--pixel); padding: 0 12px; }
+.snake-toggles { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.pad.on { background: var(--sk-teal); color: var(--sk-bg); }
+/* full screen: ink from edge to edge, the biggest square board that fits, controls around it */
+.snake.is-full { position: fixed; inset: 0; z-index: 1000; justify-content: center; gap: 12px; padding: 12px 16px; background: var(--sk-bg); overflow: auto; }
+.snake.is-full .snake-score { max-width: none; width: min(100%, calc(100dvh - 210px)); color: var(--sk-text); font-size: 14px; }
+.snake.is-full .snake-score b { color: var(--sk-text); }
+.snake.is-full .snake-board { max-width: none; width: min(100%, calc(100dvh - 210px)); }
+.snake.is-full .sx { font-size: 16px; }
+.snake.is-full .sx-title { font-size: 30px; }
+.snake.is-full .sx-small { font-size: 11px; }
+.snake.is-full .sx-go { font-size: 13px; }
+.snake.is-full .sx-list { font-size: 12px; max-width: 360px; }
+.snake.is-full .snake-help { color: var(--sk-soft); }
+@media (hover: hover) { .snake.is-full .snake-pad { display: none; } .snake.is-full .snake-score, .snake.is-full .snake-board { width: min(100%, calc(100dvh - 130px)); } }
+html.snake-full, html.snake-full body { overflow: hidden; }
 .snake-help { margin: 0; font: 12px var(--mono); color: var(--muted); text-align: center; }
 @media (hover: none) { .snake-help { display: none; } }
 @media (prefers-reduced-motion: reduce) { .blink { animation: none; } }

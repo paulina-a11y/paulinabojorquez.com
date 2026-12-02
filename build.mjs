@@ -34,7 +34,7 @@ const T = {
     contact: 'Get in touch', book: 'Book a call', download: 'Download CV',
     nav: { about: 'About me', impact: 'Impact', experience: 'Experience', building: 'Building', writing: 'Writing', skills: 'Skills', book: 'Book a call', cv: 'cv.pdf', snake: 'snake.exe' },
     files: { about: 'about-me.txt', impact: 'impact/', experience: 'experience/', building: 'building/', writing: 'writing/', skills: 'skills-and-education.txt', book: 'book-a-call.ics', cv: 'cv.pdf', snake: 'snake.exe' },
-    snake: { board: 'Snake game. Arrow keys or WASD to move, space to pause, Enter to start.', move: '↑↓←→ / WASD  MOVE', pauseKey: 'SPACE  PAUSE', nameLabel: 'YOUR NAME', save: 'SAVE', skip: 'SKIP', errEmpty: 'TYPE A NAME', errBlocked: 'TRY ANOTHER', errSave: 'COULD NOT SAVE', offline: 'LEADERBOARD OFFLINE', empty: 'NO SCORES YET', help: 'arrows / WASD to move · space to pause', up: 'Up', down: 'Down', left: 'Left', right: 'Right' },
+    snake: { board: 'Snake game. Arrow keys or WASD to move, space to pause, Enter to start.', move: '↑↓←→ / WASD  MOVE', pauseKey: 'SPACE  PAUSE', extraKeys: 'M  MUSIC · F  FULL', music: 'Music and sound effects', full: 'Full screen', nameLabel: 'YOUR NAME', save: 'SAVE', skip: 'SKIP', errEmpty: 'TYPE A NAME', errBlocked: 'TRY ANOTHER', errSave: 'COULD NOT SAVE', offline: 'LEADERBOARD OFFLINE', empty: 'NO SCORES YET', help: 'arrows / WASD to move · space to pause', up: 'Up', down: 'Down', left: 'Left', right: 'Right' },
     hint: 'Click an icon to open it.', close: 'Close window', replay: 'Replay photo loading', loading: 'loading paulina.jpg…',
     hi: "Hi, I'm Paulina.",
     headline: 'Product, GTM & Business Operations · B2B SaaS · Applied AI',
@@ -94,7 +94,7 @@ const T = {
     contact: 'Escríbeme', book: 'Agenda conmigo', download: 'Descargar CV',
     nav: { about: 'Sobre mí', impact: 'Impacto', experience: 'Experiencia', building: 'En curso', writing: 'Escritos', skills: 'Skills', book: 'Agenda', cv: 'cv.pdf', snake: 'snake.exe' },
     files: { about: 'sobre-mi.txt', impact: 'impacto/', experience: 'experiencia/', building: 'en-curso/', writing: 'escritos/', skills: 'skills-y-educacion.txt', book: 'agenda.ics', cv: 'cv.pdf', snake: 'snake.exe' },
-    snake: { board: 'Juego de la viborita. Flechas o WASD para moverte, espacio para pausar, Enter para empezar.', move: '↑↓←→ / WASD  MOVER', pauseKey: 'ESPACIO  PAUSA', nameLabel: 'TU APODO', save: 'GUARDAR', skip: 'SALTAR', errEmpty: 'ESCRIBE UN APODO', errBlocked: 'PRUEBA OTRO', errSave: 'NO SE PUDO GUARDAR', offline: 'RANKING NO DISPONIBLE', empty: 'AÚN NO HAY RÉCORDS', help: 'flechas / WASD para moverte · espacio para pausar', up: 'Arriba', down: 'Abajo', left: 'Izquierda', right: 'Derecha' },
+    snake: { board: 'Juego de la viborita. Flechas o WASD para moverte, espacio para pausar, Enter para empezar.', move: '↑↓←→ / WASD  MOVER', pauseKey: 'ESPACIO  PAUSA', extraKeys: 'M  MÚSICA · F  COMPLETA', music: 'Música y efectos de sonido', full: 'Pantalla completa', nameLabel: 'TU APODO', save: 'GUARDAR', skip: 'SALTAR', errEmpty: 'ESCRIBE UN APODO', errBlocked: 'PRUEBA OTRO', errSave: 'NO SE PUDO GUARDAR', offline: 'RANKING NO DISPONIBLE', empty: 'AÚN NO HAY RÉCORDS', help: 'flechas / WASD para moverte · espacio para pausar', up: 'Arriba', down: 'Abajo', left: 'Izquierda', right: 'Derecha' },
     hint: 'Haz clic en un ícono para abrirlo.', close: 'Cerrar ventana', replay: 'Repetir la carga de la foto', loading: 'cargando paulina.jpg…',
     hi: 'Hola, soy Paulina.',
     headline: 'Producto, GTM y operaciones · B2B SaaS · IA aplicada',
@@ -299,6 +299,7 @@ ${win('snake', t, `<div class="snake" data-err-empty="${esc(t.snake.errEmpty)}" 
         <span class="sx-go blink">▶ PRESS START</span>
         <span class="sx-small">${esc(t.snake.move)}</span>
         <span class="sx-small">${esc(t.snake.pauseKey)}</span>
+        <span class="sx-small">${esc(t.snake.extraKeys)}</span>
         <span class="sx-hi">HI-SCORE <span data-hi>000</span> <span data-hi-name>---</span></span>
       </div>
       <div class="sx" data-screen="pause" hidden>
@@ -328,6 +329,9 @@ ${win('snake', t, `<div class="snake" data-err-empty="${esc(t.snake.errEmpty)}" 
     <div class="snake-pad">
       <button class="pad" type="button" data-dir="L" aria-label="${esc(t.snake.left)}">←</button><button class="pad" type="button" data-dir="U" aria-label="${esc(t.snake.up)}">↑</button><button class="pad" type="button" data-dir="D" aria-label="${esc(t.snake.down)}">↓</button><button class="pad" type="button" data-dir="R" aria-label="${esc(t.snake.right)}">→</button><button class="pad pad-start" type="button" data-start>START</button>
     </div>
+    <div class="snake-toggles">
+      <button class="pad pad-start" type="button" data-music aria-pressed="false" aria-label="${esc(t.snake.music)}">♪ MUSIC OFF</button><button class="pad pad-start" type="button" data-full aria-pressed="false" aria-label="${esc(t.snake.full)}">⛶ FULL SCREEN</button>
+    </div>
     <p class="snake-help">${esc(t.snake.help)}</p>
   </div>`)}
   </div>
@@ -335,6 +339,7 @@ ${win('snake', t, `<div class="snake" data-err-empty="${esc(t.snake.errEmpty)}" 
 <footer>
   <nav aria-label="Contact"><a href="mailto:${EMAIL}">email</a><a href="${LINKEDIN}" target="_blank" rel="noopener">linkedin</a><a href="${GITHUB}" target="_blank" rel="noopener">github</a><a href="/${t.other}/" hreflang="${t.other}">${t.other === 'es' ? 'Español' : 'English'}</a></nav>
 </footer>
+<script src="/snake-audio.js"></script>
 <script src="/snake.js"></script>
 <script src="/app.js"></script>
 </body>
