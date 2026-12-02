@@ -348,12 +348,67 @@ ${win('snake', t, `<div class="snake" data-err-empty="${esc(t.snake.errEmpty)}" 
 `;
 }
 
+// llms.txt (llmstxt.org): a plain-markdown summary for AI assistants and search crawlers, built
+// from the same English content as the page so the two never drift apart.
+function llms() {
+  const t = T.en;
+  const md = (x) => String(x).replace(/\s+/g, ' ').trim();
+  return `# Paulina Bojórquez
+
+> ${md(t.description)}
+
+${md(t.bio1).replace(/^[^.]*\.\s*/, '')} ${md(t.bio2)}
+
+- Role: ${md(t.headline)}
+- Status: ${md(t.open)}
+- Location: ${md(t.where)}
+- Site: ${SITE}/en/ (English), ${SITE}/es/ (Spanish)
+
+## Contact
+
+- [Email](mailto:${EMAIL})
+- [Book a call](${BOOKING})
+- [LinkedIn](${LINKEDIN})
+- [GitHub](${GITHUB})
+- [CV (PDF)](${SITE}${CV_URL})
+
+## Selected impact
+
+${t.impact.map(([m, h, p, w]) => `- ${md(m)}: ${md(h)}. ${md(p)} (${md(w)})`).join('\n')}
+
+## Experience
+
+${t.experience.map(([y, r, o, d, out]) => `- ${md(y)} · ${md(r)}, ${md(o)}. ${md(d)}${out ? ' ' + md(out) : ''}`).join('\n')}
+
+## What I'm building
+
+${t.building.map(([st, n, d]) => `- ${md(n)} (${md(st)}): ${md(d)}`).join('\n')}
+
+## Skills
+
+${t.skills.map(([k, v]) => `- ${md(k)}: ${md(v)}`).join('\n')}
+
+## Education
+
+${t.education.map(([y, n, o]) => `- ${md(y)} · ${md(n)}, ${md(o)}`).join('\n')}
+
+## Writing
+
+${posts.map((p) => `- [${md(p.title)}](${p.href}) (${p.date}, ${p.lang})`).join('\n')}
+
+## Optional
+
+- [snake.exe](${SITE}/en/#snake): a small snake game on the site, with a global leaderboard
+`;
+}
+
 rmSync('dist', { recursive: true, force: true });
 cpSync('static', 'dist', { recursive: true });
 for (const lang of ['en', 'es']) {
   mkdirSync(`dist/${lang}`, { recursive: true });
   writeFileSync(`dist/${lang}/index.html`, page(lang));
 }
+writeFileSync('dist/llms.txt', llms());
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
