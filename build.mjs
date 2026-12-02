@@ -31,17 +31,18 @@ const T = {
     htmlLang: 'en', other: 'es',
     title: 'Paulina Bojórquez — Product, GTM & Business Operations',
     description: 'Paulina Bojórquez: 14 years in B2B connecting business, customers and technical delivery. Product, GTM and business operations, hands-on with applied AI. Remote from Ensenada, Mexico.',
-    contact: 'Get in touch', book: 'Book a call', download: 'Download CV',
-    nav: { about: 'About me', impact: 'Impact', experience: 'Experience', portfolio: 'Portfolio', building: 'Building', writing: 'Writing', skills: 'Skills', book: 'Book a call', cv: 'cv.pdf', snake: 'snake.exe' },
+    contact: 'get in touch', book: 'book a call', bookTitle: 'Book a call', download: 'download CV',
+    nav: { about: 'about me', impact: 'impact', experience: 'experience', portfolio: 'portfolio', building: 'building', writing: 'writing', skills: 'skills', book: 'book a call', cv: 'cv.pdf', snake: 'snake.exe' },
     files: { about: 'about-me.txt', impact: 'impact/', experience: 'experience/', portfolio: 'portfolio/', building: 'building/', writing: 'writing/', skills: 'skills-and-education.txt', book: 'book-a-call.ics', cv: 'cv.pdf', snake: 'snake.exe' },
     snake: { board: 'Snake game. Arrow keys or WASD to move, space to pause, Enter to start.', move: '↑↓←→ / WASD  MOVE', pauseKey: 'SPACE  PAUSE', extraKeys: 'M  MUSIC · F  FULL', music: 'Music and sound effects', full: 'Full screen', nameLabel: 'YOUR NAME', save: 'SAVE', skip: 'SKIP', errEmpty: 'TYPE A NAME', errBlocked: 'TRY ANOTHER', errSave: 'COULD NOT SAVE', offline: 'LEADERBOARD OFFLINE', empty: 'NO SCORES YET', help: 'arrows / WASD to move · space to pause', up: 'Up', down: 'Down', left: 'Left', right: 'Right' },
-    hint: 'Click an icon to open it.', close: 'Close window', replay: 'Replay photo loading', loading: 'loading paulina.jpg…',
-    hi: "Hi, I'm Paulina.",
+    hint: 'click an icon to open it.', close: 'Close window', replay: 'Replay photo loading', loading: 'loading paulina.jpg…',
+    hi: "hi, i'm Paulina.",
     headline: 'Product, GTM & Business Operations · B2B SaaS · Applied AI',
-    bio1: '14 years in B2B connecting business, customers and technical delivery. Consultant at Accenture, NEORIS and Deloitte, then an operator at a B2B fintech startup.',
-    bio2: 'I find and diagnose problems across products and revenue systems and turn them into strategy and execution. When priorities are unclear, I start with what has a baseline and a measurable outcome.',
-    open: 'Open to remote roles in product, GTM and operations', where: 'Remote · Ensenada, MX (PT)',
-    impactTitle: 'Selected impact',
+    bio1: '14 years in B2B connecting business, customers and technical delivery. consultant at Accenture, NEORIS and Deloitte, then an operator at a B2B fintech startup, and now co-founder of Lindero.',
+    bio2: "my rule is diagnosis first, execution later. i look for the real problem in the product or the revenue system before touching the solution (usually it's hiding in data nobody trusts), and when priorities are unclear i start with whatever has a baseline and a measurable outcome. not fancy, but it works.",
+    bio3: "if that sounds like what your team needs, let's have an honest conversation about what's possible.",
+    open: 'open to remote roles in product, GTM and operations', where: 'Remote · Ensenada, MX (PT)',
+    impactTitle: 'Selected impact', impactIntro: 'numbers i can stand behind, and where they happened.',
     impact: [
       ['2.8x', 'Pipeline in two months', 'Fixed CRM attribution and pipeline data first, then ran 30+ ICP/message experiments with scale-or-pivot criteria. Qualified pipeline: MXN 600K → 1.7M in potential MRR.', 'Moffin'],
       ['~100%', 'Proposals out the day of the demo', 'Built a modular pricing model and, with Claude Code and the sales team, prototyped a quoting tool and an AI proposal agent. Down from up to two weeks.', 'Moffin'],
@@ -59,14 +60,14 @@ const T = {
       ['2018 – 2019', 'Innovation Consultant', 'NEORIS', 'Innovation consulting and B2B commerce solution design.', "Took a new e-commerce product from inception to launch inside CEMEX's innovation hub."],
       ['2015 – 2018', 'Enterprise Technology Analyst', 'Accenture', 'Requirements, testing and delivery on enterprise programs.', "Business–engineering liaison for McKesson; agile delivery for Soriana's e-commerce launch."]
     ],
-    buildingTitle: "What I'm building", buildingIntro: 'Projects, described as what they are.',
+    buildingTitle: "What I'm building", buildingIntro: 'projects, described as what they are.',
     building: [
       ['live', startup.en, 'AI for prospecting, client profiling, property management, scheduling and follow-ups. Live at lindero.ai.'],
       ['prototype', 'Quoting tool + AI proposal agent', 'Built with Claude Code alongside the sales team.'],
       ['shipped at Moffin', 'AI agents with human review', 'Voice agents for outbound qualification, LLM analysis of call data, paid-media analysis agents.'],
       ['live', 'paulinabojorquez.com', 'This site, on GitHub + Netlify.']
     ],
-    portfolioTitle: 'Portfolio', portfolioIntro: 'Live projects I worked on. Click a screenshot to open the site.', visit: 'visit ↗', openSite: 'Open {host} in a new tab', shotOf: 'Screenshot of {host}',
+    portfolioTitle: 'Portfolio', portfolioIntro: 'things that are live, so you can click around and judge for yourself.', visit: 'visit ↗', openSite: 'Open {host} in a new tab', shotOf: 'Screenshot of {host}',
     projects: [
       { host: 'lindero.ai', url: 'https://lindero.ai', img: '/img/portfolio/lindero.webp', when: '2026 – now', badge: 'Live',
         what: 'AI for independent real estate agents in Mexico', role: 'Co-founder · Go-to-market, creative & web',
@@ -79,8 +80,9 @@ const T = {
         essay: ['Un diminuto tsunami', 'An essay this project inspired, first published in El Septentrión', 'https://www.altogolfo.com/blog/un-diminuto-tsunami/'],
         tools: ['Claude Design', 'Claude Code', 'SEO + GEO', 'Branding', 'Copywriting'] }
     ],
-    writingIntro: 'Notes on product, GTM and applied AI. Full posts on LinkedIn for now.',
-    skillsTitle: 'Skills & education',
+    writingTitle: 'Writing', expTitle: 'Experience',
+    writingIntro: 'notes on product, GTM and applied AI, mostly written while figuring things out. full posts live on LinkedIn for now, and comments (and pushback) are welcome there.',
+    skillsTitle: 'Skills & education', skillsIntro: 'the keyword list, for humans and ATS alike.',
     skills: [
       ['Product', 'Discovery and user interviews, PRDs, user stories, prototyping (Claude Design, Figma), prioritization, roadmapping, experiment design, pricing and packaging, unit economics'],
       ['Delivery', 'Sprint and release planning, UAT, release notes, change management, multi-country rollouts; Scrum, SAFe; Jira, Linear, Monday'],
@@ -96,25 +98,26 @@ const T = {
       ['2020', 'Creative Leadership Journey', 'School of Change'],
       ['2016', 'CBAP™ preparation program (BABOK® Guide v2.0)', 'Accenture']
     ],
-    bookIntro: 'Pick a slot that works for you.', openBooking: 'Open booking page ↗', calTitle: 'Booking calendar',
-    cvOpen: 'Open in new tab ↗', cvViewer: 'CV preview', cvEmail: 'Send by email', cvPage: 'CV, page', cvOf: 'of',
+    bookIntro: "pick a slot that works for you. no pitch, just an honest conversation about what's possible.", openBooking: 'open booking page ↗', calTitle: 'Booking calendar',
+    cvOpen: 'open in new tab ↗', cvViewer: 'CV preview', cvEmail: 'send by email', cvPage: 'CV, page', cvOf: 'of',
     cvMailSubject: 'CV — Paulina Bojórquez', cvMailBody: "Paulina Bojórquez's CV (Product, GTM & Business Operations):"
   },
   es: {
     htmlLang: 'es', other: 'en',
     title: 'Paulina Bojórquez — Producto, GTM y operaciones de negocio',
     description: 'Paulina Bojórquez: 14 años en B2B conectando negocio, clientes y entrega técnica. Producto, GTM y operaciones, con IA aplicada. Remoto desde Ensenada, México.',
-    contact: 'Escríbeme', book: 'Agenda conmigo', download: 'Descargar CV',
-    nav: { about: 'Sobre mí', impact: 'Impacto', experience: 'Experiencia', portfolio: 'Portafolio', building: 'En curso', writing: 'Escritos', skills: 'Skills', book: 'Agenda', cv: 'cv.pdf', snake: 'snake.exe' },
+    contact: 'escríbeme', book: 'agenda conmigo', bookTitle: 'Agenda conmigo', download: 'descargar CV',
+    nav: { about: 'sobre mí', impact: 'impacto', experience: 'experiencia', portfolio: 'portafolio', building: 'en curso', writing: 'escritos', skills: 'skills', book: 'agenda', cv: 'cv.pdf', snake: 'snake.exe' },
     files: { about: 'sobre-mi.txt', impact: 'impacto/', experience: 'experiencia/', portfolio: 'portafolio/', building: 'en-curso/', writing: 'escritos/', skills: 'skills-y-educacion.txt', book: 'agenda.ics', cv: 'cv.pdf', snake: 'snake.exe' },
     snake: { board: 'Juego de la viborita. Flechas o WASD para moverte, espacio para pausar, Enter para empezar.', move: '↑↓←→ / WASD  MOVER', pauseKey: 'ESPACIO  PAUSA', extraKeys: 'M  MÚSICA · F  COMPLETA', music: 'Música y efectos de sonido', full: 'Pantalla completa', nameLabel: 'TU APODO', save: 'GUARDAR', skip: 'SALTAR', errEmpty: 'ESCRIBE UN APODO', errBlocked: 'PRUEBA OTRO', errSave: 'NO SE PUDO GUARDAR', offline: 'RANKING NO DISPONIBLE', empty: 'AÚN NO HAY RÉCORDS', help: 'flechas / WASD para moverte · espacio para pausar', up: 'Arriba', down: 'Abajo', left: 'Izquierda', right: 'Derecha' },
-    hint: 'Haz clic en un ícono para abrirlo.', close: 'Cerrar ventana', replay: 'Repetir la carga de la foto', loading: 'cargando paulina.jpg…',
-    hi: 'Hola, soy Paulina.',
+    hint: 'haz clic en un ícono para abrirlo.', close: 'Cerrar ventana', replay: 'Repetir la carga de la foto', loading: 'cargando paulina.jpg…',
+    hi: 'hola, soy Paulina.',
     headline: 'Producto, GTM y operaciones · B2B SaaS · IA aplicada',
-    bio1: '14 años en B2B conectando negocio, clientes y entrega técnica. Consultora en Accenture, NEORIS y Deloitte, y después operadora en una startup fintech B2B.',
-    bio2: 'Encuentro y diagnostico problemas en productos y sistemas de ingresos, y los convierto en estrategia y ejecución. Cuando las prioridades no son claras, empiezo por lo que tiene línea base y un resultado medible.',
-    open: 'Abierta a roles remotos de producto, GTM y operaciones', where: 'Remoto · Ensenada, MX (PT)',
-    impactTitle: 'Impacto seleccionado',
+    bio1: '14 años en B2B conectando negocio, clientes y entrega técnica. fui consultora en Accenture, NEORIS y Deloitte, después operadora en una startup fintech B2B, y hoy soy cofundadora de Lindero.',
+    bio2: 'mi regla es primero diagnóstico, después ejecución. busco el problema de fondo en el producto o en el sistema de revenue antes de tocar la solución (casi siempre está escondido en datos en los que nadie confía), y cuando las prioridades no están claras empiezo por lo que tiene línea base y un resultado medible. no es fancy, pero funciona.',
+    bio3: 'si eso es lo que tu equipo necesita, platiquemos con honestidad sobre lo que es posible.',
+    open: 'abierta a roles remotos de producto, GTM y operaciones', where: 'Remoto · Ensenada, MX (PT)',
+    impactTitle: 'Impacto seleccionado', impactIntro: 'números que puedo sostener, y dónde pasaron.',
     impact: [
       ['2.8x', 'Pipeline en dos meses', 'Primero arreglé la atribución y los datos del CRM; luego 30+ experimentos de ICP y mensaje con criterios de escalar o pivotear. Pipeline calificado: MXN 600K → 1.7M en MRR potencial.', 'Moffin'],
       ['~100%', 'Propuestas el mismo día del demo', 'Modelo de precios modular, y con Claude Code y el equipo de ventas, un cotizador y un agente de propuestas. Antes tardaban hasta dos semanas.', 'Moffin'],
@@ -132,14 +135,14 @@ const T = {
       ['2018 – 2019', 'Innovation Consultant', 'NEORIS', 'Consultoría de innovación y diseño de soluciones de comercio B2B.', 'Llevé un producto nuevo de e-commerce de la idea al lanzamiento en el hub de innovación de CEMEX.'],
       ['2015 – 2018', 'Enterprise Technology Analyst', 'Accenture', 'Requerimientos, pruebas y entrega en programas enterprise.', 'Enlace entre negocio e ingeniería para McKesson; entrega ágil del lanzamiento de e-commerce de Soriana.']
     ],
-    buildingTitle: 'Lo que estoy construyendo', buildingIntro: 'Proyectos, contados como lo que son.',
+    buildingTitle: 'Lo que estoy construyendo', buildingIntro: 'proyectos, contados como lo que son.',
     building: [
       ['en vivo', startup.es, 'IA para prospección, perfilamiento de clientes, gestión de propiedades, citas y seguimiento. En vivo en lindero.ai.'],
       ['prototipo', 'Cotizador + agente de propuestas', 'Hechos con Claude Code junto al equipo de ventas.'],
       ['en producción en Moffin', 'Agentes de IA con revisión humana', 'Agentes de voz para calificación outbound, análisis de llamadas con LLM, agentes de análisis de pauta.'],
       ['en vivo', 'paulinabojorquez.com', 'Este sitio, en GitHub + Netlify.']
     ],
-    portfolioTitle: 'Portafolio', portfolioIntro: 'Proyectos en vivo en los que trabajé. Da clic en una captura para abrir el sitio.', visit: 'visitar ↗', openSite: 'Abrir {host} en otra pestaña', shotOf: 'Captura de {host}',
+    portfolioTitle: 'Portafolio', portfolioIntro: 'cosas que están en vivo, para que les des clic y juzgues tú.', visit: 'visitar ↗', openSite: 'Abrir {host} en otra pestaña', shotOf: 'Captura de {host}',
     projects: [
       { host: 'lindero.ai', url: 'https://lindero.ai', img: '/img/portfolio/lindero.webp', when: '2026 – hoy', badge: 'En vivo',
         what: 'IA para asesores inmobiliarios independientes en México', role: 'Cofundadora · Go-to-market, creativo y web',
@@ -152,8 +155,9 @@ const T = {
         essay: ['Un diminuto tsunami', 'Un texto que inspiró este proyecto, publicado originalmente en El Septentrión', 'https://www.altogolfo.com/blog/un-diminuto-tsunami/'],
         tools: ['Claude Design', 'Claude Code', 'SEO + GEO', 'Branding', 'Copywriting'] }
     ],
-    writingIntro: 'Notas de producto, GTM e IA aplicada. Por ahora, los posts completos viven en LinkedIn.',
-    skillsTitle: 'Skills y educación',
+    writingTitle: 'Escritos', expTitle: 'Experiencia',
+    writingIntro: 'notas de producto, GTM e IA aplicada, casi siempre escritas mientras lo voy entendiendo. por ahora los posts completos viven en LinkedIn, y ahí se valen comentarios (y desacuerdos).',
+    skillsTitle: 'Skills y educación', skillsIntro: 'la lista de palabras clave, para humanos y para ATS.',
     skills: [
       ['Producto', 'Discovery y entrevistas con usuarios, PRDs, historias de usuario, prototipos (Claude Design, Figma), priorización, roadmap, diseño de experimentos, pricing y empaquetado, unit economics'],
       ['Entrega', 'Planeación de sprints y releases, UAT, release notes, gestión del cambio, rollouts multipaís; Scrum, SAFe; Jira, Linear, Monday'],
@@ -169,8 +173,8 @@ const T = {
       ['2020', 'Creative Leadership Journey', 'School of Change'],
       ['2016', 'Programa de preparación CBAP™ (BABOK® Guide v2.0)', 'Accenture']
     ],
-    bookIntro: 'Escoge el horario que te acomode.', openBooking: 'Abrir agenda ↗', calTitle: 'Agenda de citas',
-    cvOpen: 'Abrir en otra pestaña ↗', cvViewer: 'Vista previa del CV', cvEmail: 'Enviar por correo', cvPage: 'CV, página', cvOf: 'de',
+    bookIntro: 'escoge el horario que te acomode. sin pitch, solo una plática honesta sobre lo que es posible.', openBooking: 'abrir agenda ↗', calTitle: 'Agenda de citas',
+    cvOpen: 'abrir en otra pestaña ↗', cvViewer: 'Vista previa del CV', cvEmail: 'enviar por correo', cvPage: 'CV, página', cvOf: 'de',
     cvMailSubject: 'CV — Paulina Bojórquez', cvMailBody: 'CV de Paulina Bojórquez (Producto, GTM y operaciones):'
   }
 };
@@ -287,6 +291,7 @@ ${win('about', t, `<div class="about">
       <p class="headline">${esc(t.headline)}</p>
       <p>${esc(t.bio1)}</p>
       <p class="soft">${esc(t.bio2)}</p>
+      <p class="soft">${esc(t.bio3)}</p>
       <span class="open">${esc(t.open)}</span>
       <span class="where">${esc(t.where)}</span>
       <div class="buttons">
@@ -296,9 +301,9 @@ ${win('about', t, `<div class="about">
       </div>
     </div>
   </div>`)}
-${win('impact', t, `<h3 class="title">${esc(t.impactTitle)}</h3>
+${win('impact', t, `<h3 class="title">${esc(t.impactTitle)}</h3><p class="lede">${esc(t.impactIntro)}</p>
   <div class="cards">${t.impact.map(([m, h, p, w]) => `<article class="card"><span class="metric">${esc(m)}</span><h4>${esc(h)}</h4><p>${esc(p)}</p><span class="where">${esc(w)}</span></article>`).join('')}</div>`)}
-${win('experience', t, `<h3 class="title">${esc(t.nav.experience)}</h3><p class="lede">${esc(t.expIntro)}</p>
+${win('experience', t, `<h3 class="title">${esc(t.expTitle)}</h3><p class="lede">${esc(t.expIntro)}</p>
   <ol class="rows">${t.experience.map(([y, r, o, d, out]) => `<li><span class="when">${esc(y)}</span><span class="what"><strong>${esc(r)} <span class="org">· ${esc(o)}</span></strong><span class="desc">${esc(d)}</span>${out ? `<span class="outcome">${esc(out)}</span>` : ''}</span></li>`).join('')}</ol>`)}
 ${win('portfolio', t, `<h3 class="title">${esc(t.portfolioTitle)}</h3><p class="lede">${esc(t.portfolioIntro)}</p>
   <div class="projects">${t.projects.map((p) => `<article class="project">
@@ -318,12 +323,12 @@ ${win('portfolio', t, `<h3 class="title">${esc(t.portfolioTitle)}</h3><p class="
   </article>`).join('')}</div>`)}
 ${win('building', t, `<h3 class="title">${esc(t.buildingTitle)}</h3><p class="lede">${esc(t.buildingIntro)}</p>
   <ul class="rows">${t.building.map(([s, n, d]) => `<li><span class="when">${esc(s)}</span><span class="what"><strong>${esc(n)}</strong><span class="desc">${esc(d)}</span></span></li>`).join('')}</ul>`)}
-${win('writing', t, `<h3 class="title">${esc(t.nav.writing)}</h3><p class="lede">${esc(t.writingIntro)}</p>
+${win('writing', t, `<h3 class="title">${esc(t.writingTitle)}</h3><p class="lede">${esc(t.writingIntro)}</p>
   <ul class="rows">${posts.map((p) => `<li><span class="when">${p.date}</span><a class="what" href="${p.href}" target="_blank" rel="noopener" lang="${p.lang.toLowerCase()}">${esc(p.title)}</a><span class="tag">${p.lang}</span></li>`).join('')}</ul>`)}
-${win('skills', t, `<h3 class="title">${esc(t.skillsTitle)}</h3>
+${win('skills', t, `<h3 class="title">${esc(t.skillsTitle)}</h3><p class="lede">${esc(t.skillsIntro)}</p>
   <dl class="skills">${t.skills.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
   <ul class="rows" style="margin-top:24px">${t.education.map(([y, n, o]) => `<li><span class="when">${esc(y)}</span><span class="what"><strong>${esc(n)}</strong><span class="desc">${esc(o)}</span></span></li>`).join('')}</ul>`)}
-${win('book', t, `<h3 class="title">${esc(t.book)}</h3><p class="lede">${esc(t.bookIntro)}</p>
+${win('book', t, `<h3 class="title">${esc(t.bookTitle)}</h3><p class="lede">${esc(t.bookIntro)}</p>
   <iframe class="calendar" data-src="${BOOKING_EMBED}" title="${esc(t.calTitle)}"></iframe>
   <noscript><iframe class="calendar" src="${BOOKING_EMBED}" title="${esc(t.calTitle)}" loading="lazy"></iframe></noscript>
   <p class="wip"><a href="${BOOKING}" target="_blank" rel="noopener">${esc(t.openBooking)}</a></p>`)}
@@ -400,7 +405,7 @@ function llms() {
 
 > ${md(t.description)}
 
-${md(t.bio1).replace(/^[^.]*\.\s*/, '')} ${md(t.bio2)}
+${md(t.bio1).replace(/^[^.]*\.\s*/, '')} ${md(t.bio2)} ${md(t.bio3)}
 
 - Role: ${md(t.headline)}
 - Status: ${md(t.open)}
