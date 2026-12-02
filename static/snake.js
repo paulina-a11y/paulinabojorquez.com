@@ -19,6 +19,7 @@
   const OPPOSITE = { U: 'D', D: 'U', L: 'R', R: 'L' };
   const KEYS = { ArrowUp: 'U', ArrowDown: 'D', ArrowLeft: 'L', ArrowRight: 'R', w: 'U', s: 'D', a: 'L', d: 'R' };
   const pad3 = (n) => String(n).padStart(3, '0');
+  const track = (n, p) => { if (window.track) window.track(n, p); };
 
   let localBest = 0;
   try { localBest = Number(localStorage.getItem('snake-best')) || 0; } catch (e) { /* storage blocked */ }
@@ -145,6 +146,7 @@
     audio.stopMusic();
     audio.sfx('crash');
     audio.sfx('over');
+    track('snake_game_over', { score: s.score, seconds: Math.round(playedMs / 1000) });
     phase = 'over';
     overReady = false;
     if (s.score > localBest) {
@@ -175,7 +177,7 @@
   }
 
   function start() {
-    if (phase !== 'pause') { fresh(); mine = -1; }
+    if (phase !== 'pause') { fresh(); mine = -1; track('snake_start'); }
     phase = 'play';
     resumedAt = Date.now();
     clearInterval(timer);
@@ -233,6 +235,7 @@
         if (!ok) { setHint(d && d.error === 'blocked' ? root.dataset.errBlocked : root.dataset.errSave); return; }
         top = d.top || top;
         mine = d.rank ? d.rank - 1 : -1;
+        track('snake_score_saved', { score: s.score, rank: d.rank || null });
         showBoard();
       })
       .catch(() => setHint(root.dataset.errSave))
@@ -255,6 +258,7 @@
 
   function toggleMusic() {
     audio.setOn(!audio.isOn());
+    track('snake_music', { on: audio.isOn() });
     if (audio.isOn() && phase === 'play') audio.startMusic();
     render();
   }
@@ -273,6 +277,7 @@
       setFull(false);
     } else {
       if (root.requestFullscreen) root.requestFullscreen().catch(() => {});
+      track('snake_fullscreen');
       setFull(true);
     }
   }

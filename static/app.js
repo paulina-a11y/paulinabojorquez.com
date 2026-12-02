@@ -5,7 +5,10 @@
   const hint = document.querySelector('.hint');
   const ids = windows.map((w) => w.id);
 
-  function show(id, focus) {
+  let current = null;
+  function show(id, focus, via) {
+    if (id && id !== current && via && window.track) window.track('window_open', { section: id, via });
+    current = id;
     windows.forEach((w) => { w.hidden = w.id !== id; });
     icons.forEach((i) => i.setAttribute('aria-current', String(i.dataset.open === id)));
     if (hint) hint.hidden = Boolean(id);
@@ -22,7 +25,7 @@
   icons.forEach((icon) => icon.addEventListener('click', (e) => {
     e.preventDefault();
     history.replaceState(null, '', '#' + icon.dataset.open);
-    show(icon.dataset.open, true);
+    show(icon.dataset.open, true, icon.classList.contains('icon') ? 'icon' : 'button');
   }));
   document.querySelectorAll('.close').forEach((b) => b.addEventListener('click', () => {
     history.replaceState(null, '', location.pathname);
@@ -70,7 +73,8 @@
 
   const fromHash = () => {
     const id = location.hash.slice(1);
-    show(ids.includes(id) ? id : 'about');
+    // an explicit #section in the address counts as opening it; the default About doesn't
+    show(ids.includes(id) ? id : 'about', false, ids.includes(id) ? 'url' : null);
   };
   window.addEventListener('hashchange', fromHash);
   fromHash();
