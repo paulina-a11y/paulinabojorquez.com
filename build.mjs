@@ -16,7 +16,7 @@ const CV_PAGES = 3;
 const STARTUP_NAME = 'Lindero';
 
 const posts = [
-  { date: '2026-12-02', lang: 'EN', title: 'I got married last year (books first vs. toolbox)', href: 'https://www.linkedin.com/feed/update/urn:li:share:7533972116707323904' },
+  { date: '2026-12-02', lang: 'EN', title: 'Books vs toolbox', href: 'https://www.linkedin.com/feed/update/urn:li:share:7533972116707323904' },
   { date: '2026-11-30', lang: 'EN', title: 'Is your media agency failing your B2B SaaS startup?', href: 'https://www.linkedin.com/feed/update/urn:li:share:7533283474137419776' },
   { date: '2026-11-27', lang: 'EN', title: 'In order to go fast, first you need to go deep', href: 'https://www.linkedin.com/feed/update/urn:li:share:7532175392644837376' },
   { date: '2026-11-20', lang: 'EN', title: "I'm partnering with an entrepreneur (GTM for an AI product)", href: 'https://lnkd.in/p/gQSSEPNj' },
