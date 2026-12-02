@@ -339,6 +339,7 @@ ${win('snake', t, `<div class="snake" data-err-empty="${esc(t.snake.errEmpty)}" 
 <footer>
   <nav aria-label="Contact"><a href="mailto:${EMAIL}">email</a><a href="${LINKEDIN}" target="_blank" rel="noopener">linkedin</a><a href="${GITHUB}" target="_blank" rel="noopener">github</a><a href="/${t.other}/" hreflang="${t.other}">${t.other === 'es' ? 'Español' : 'English'}</a></nav>
 </footer>
+<script src="/track.js"></script>
 <script src="/snake-audio.js"></script>
 <script src="/snake.js"></script>
 <script src="/app.js"></script>
