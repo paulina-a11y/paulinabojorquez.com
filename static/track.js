@@ -39,6 +39,7 @@
     else if (href.includes('calendar.app.google')) window.track('booking_link', { from });
     else if (href.includes('linkedin.com/in/')) window.track('outbound', { to: 'linkedin', from });
     else if (href.includes('github.com/')) window.track('outbound', { to: 'github', from });
+    else if (a.closest('#portfolio')) window.track('portfolio_click', { to: a.hostname + (a.pathname === '/' ? '' : a.pathname), part: a.classList.contains('shot') ? 'screenshot' : a.classList.contains('essay') ? 'essay' : 'title' });
     else if (a.closest('#writing')) window.track('post_click', { title: a.textContent.trim().slice(0, 120) });
     else if (a.closest('.lang') || a.hasAttribute('hreflang')) window.track('lang_switch', { to: a.getAttribute('hreflang') || href, from });
   }, true);

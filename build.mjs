@@ -12,8 +12,8 @@ const BOOKING_EMBED = 'https://calendar.google.com/calendar/appointments/schedul
 // update CV_PAGES, and check the PDF text for a phone before committing.
 const CV_URL = '/cv/paulina-bojorquez-cv.pdf';
 const CV_PAGES = 3;
-// The startup stays unnamed on the site.
-const STARTUP_NAME = null;
+// Named on the site since Dec 2026, when it went live and joined the portfolio.
+const STARTUP_NAME = 'Lindero';
 
 const posts = [
   { date: '2026-11-30', lang: 'EN', title: 'Is your media agency failing your B2B SaaS startup?', href: 'https://www.linkedin.com/feed/update/urn:li:share:7533283474137419776' },
@@ -32,8 +32,8 @@ const T = {
     title: 'Paulina Bojórquez — Product, GTM & Business Operations',
     description: 'Paulina Bojórquez: 14 years in B2B connecting business, customers and technical delivery. Product, GTM and business operations, hands-on with applied AI. Remote from Ensenada, Mexico.',
     contact: 'Get in touch', book: 'Book a call', download: 'Download CV',
-    nav: { about: 'About me', impact: 'Impact', experience: 'Experience', building: 'Building', writing: 'Writing', skills: 'Skills', book: 'Book a call', cv: 'cv.pdf', snake: 'snake.exe' },
-    files: { about: 'about-me.txt', impact: 'impact/', experience: 'experience/', building: 'building/', writing: 'writing/', skills: 'skills-and-education.txt', book: 'book-a-call.ics', cv: 'cv.pdf', snake: 'snake.exe' },
+    nav: { about: 'About me', impact: 'Impact', experience: 'Experience', portfolio: 'Portfolio', building: 'Building', writing: 'Writing', skills: 'Skills', book: 'Book a call', cv: 'cv.pdf', snake: 'snake.exe' },
+    files: { about: 'about-me.txt', impact: 'impact/', experience: 'experience/', portfolio: 'portfolio/', building: 'building/', writing: 'writing/', skills: 'skills-and-education.txt', book: 'book-a-call.ics', cv: 'cv.pdf', snake: 'snake.exe' },
     snake: { board: 'Snake game. Arrow keys or WASD to move, space to pause, Enter to start.', move: '↑↓←→ / WASD  MOVE', pauseKey: 'SPACE  PAUSE', extraKeys: 'M  MUSIC · F  FULL', music: 'Music and sound effects', full: 'Full screen', nameLabel: 'YOUR NAME', save: 'SAVE', skip: 'SKIP', errEmpty: 'TYPE A NAME', errBlocked: 'TRY ANOTHER', errSave: 'COULD NOT SAVE', offline: 'LEADERBOARD OFFLINE', empty: 'NO SCORES YET', help: 'arrows / WASD to move · space to pause', up: 'Up', down: 'Down', left: 'Left', right: 'Right' },
     hint: 'Click an icon to open it.', close: 'Close window', replay: 'Replay photo loading', loading: 'loading paulina.jpg…',
     hi: "Hi, I'm Paulina.",
@@ -61,10 +61,23 @@ const T = {
     ],
     buildingTitle: "What I'm building", buildingIntro: 'Projects, described as what they are.',
     building: [
-      ['building', startup.en, 'AI for prospecting, client profiling, property management, scheduling and follow-ups. Soft launch planned for early 2027.'],
+      ['live', startup.en, 'AI for prospecting, client profiling, property management, scheduling and follow-ups. Live at lindero.ai.'],
       ['prototype', 'Quoting tool + AI proposal agent', 'Built with Claude Code alongside the sales team.'],
       ['shipped at Moffin', 'AI agents with human review', 'Voice agents for outbound qualification, LLM analysis of call data, paid-media analysis agents.'],
       ['live', 'paulinabojorquez.com', 'This site, on GitHub + Netlify.']
+    ],
+    portfolioTitle: 'Portfolio', portfolioIntro: 'Live projects I worked on. Click a screenshot to open the site.', visit: 'visit ↗', openSite: 'Open {host} in a new tab', shotOf: 'Screenshot of {host}',
+    projects: [
+      { host: 'lindero.ai', url: 'https://lindero.ai', img: '/img/portfolio/lindero.webp', when: '2026 – now', badge: 'Live',
+        what: 'AI for independent real estate agents in Mexico', role: 'Co-founder · Go-to-market, creative & web',
+        did: ['Own go-to-market: positioning, prospecting strategy in Muse and every prospect interaction tracked in HubSpot.', 'Creative direction and every line of copy on the site.', 'Built the site myself: designed in Claude Design, illustrations with OpenAI, code with Claude Code, shipped on GitHub + Vercel.'],
+        tools: ['Claude Design', 'Claude Code', 'OpenAI', 'Vercel', 'HubSpot', 'Muse'] },
+      { host: 'altogolfo.com', url: 'https://www.altogolfo.com', img: '/img/portfolio/altogolfo.webp', when: '2021 – now', badge: 'Site relaunched 2026',
+        what: 'Family seafood business since 1987 · wild Chione clam from the Upper Gulf of California', role: 'Co-creator · Brand, commercial & web',
+        metric: ['0 → 30+', 'clients for a new business line · sales doubled'],
+        did: ['Registered the Alto Golfo trademark in 2021 and led the rebrand from Mariscos Meza with Salt & Pepper, a studio in Ensenada.', 'Opened a new business line from zero to 30+ clients, doubling sales.', 'Relaunched the site: designed in Claude Design, built with Claude Code, optimized for search engines and AI agents. All the copy is mine.', 'Directed the photography and video with Irazoki Virgen Martínez.'],
+        essay: ['Un diminuto tsunami', 'An essay this project inspired, first published in El Septentrión', 'https://www.altogolfo.com/blog/un-diminuto-tsunami/'],
+        tools: ['Claude Design', 'Claude Code', 'SEO + GEO', 'Branding', 'Copywriting'] }
     ],
     writingIntro: 'Notes on product, GTM and applied AI. Full posts on LinkedIn for now.',
     skillsTitle: 'Skills & education',
@@ -92,8 +105,8 @@ const T = {
     title: 'Paulina Bojórquez — Producto, GTM y operaciones de negocio',
     description: 'Paulina Bojórquez: 14 años en B2B conectando negocio, clientes y entrega técnica. Producto, GTM y operaciones, con IA aplicada. Remoto desde Ensenada, México.',
     contact: 'Escríbeme', book: 'Agenda conmigo', download: 'Descargar CV',
-    nav: { about: 'Sobre mí', impact: 'Impacto', experience: 'Experiencia', building: 'En curso', writing: 'Escritos', skills: 'Skills', book: 'Agenda', cv: 'cv.pdf', snake: 'snake.exe' },
-    files: { about: 'sobre-mi.txt', impact: 'impacto/', experience: 'experiencia/', building: 'en-curso/', writing: 'escritos/', skills: 'skills-y-educacion.txt', book: 'agenda.ics', cv: 'cv.pdf', snake: 'snake.exe' },
+    nav: { about: 'Sobre mí', impact: 'Impacto', experience: 'Experiencia', portfolio: 'Portafolio', building: 'En curso', writing: 'Escritos', skills: 'Skills', book: 'Agenda', cv: 'cv.pdf', snake: 'snake.exe' },
+    files: { about: 'sobre-mi.txt', impact: 'impacto/', experience: 'experiencia/', portfolio: 'portafolio/', building: 'en-curso/', writing: 'escritos/', skills: 'skills-y-educacion.txt', book: 'agenda.ics', cv: 'cv.pdf', snake: 'snake.exe' },
     snake: { board: 'Juego de la viborita. Flechas o WASD para moverte, espacio para pausar, Enter para empezar.', move: '↑↓←→ / WASD  MOVER', pauseKey: 'ESPACIO  PAUSA', extraKeys: 'M  MÚSICA · F  COMPLETA', music: 'Música y efectos de sonido', full: 'Pantalla completa', nameLabel: 'TU APODO', save: 'GUARDAR', skip: 'SALTAR', errEmpty: 'ESCRIBE UN APODO', errBlocked: 'PRUEBA OTRO', errSave: 'NO SE PUDO GUARDAR', offline: 'RANKING NO DISPONIBLE', empty: 'AÚN NO HAY RÉCORDS', help: 'flechas / WASD para moverte · espacio para pausar', up: 'Arriba', down: 'Abajo', left: 'Izquierda', right: 'Derecha' },
     hint: 'Haz clic en un ícono para abrirlo.', close: 'Cerrar ventana', replay: 'Repetir la carga de la foto', loading: 'cargando paulina.jpg…',
     hi: 'Hola, soy Paulina.',
@@ -121,10 +134,23 @@ const T = {
     ],
     buildingTitle: 'Lo que estoy construyendo', buildingIntro: 'Proyectos, contados como lo que son.',
     building: [
-      ['en curso', startup.es, 'IA para prospección, perfilamiento de clientes, gestión de propiedades, citas y seguimiento. Soft launch a inicios de 2027.'],
+      ['en vivo', startup.es, 'IA para prospección, perfilamiento de clientes, gestión de propiedades, citas y seguimiento. En vivo en lindero.ai.'],
       ['prototipo', 'Cotizador + agente de propuestas', 'Hechos con Claude Code junto al equipo de ventas.'],
       ['en producción en Moffin', 'Agentes de IA con revisión humana', 'Agentes de voz para calificación outbound, análisis de llamadas con LLM, agentes de análisis de pauta.'],
       ['en vivo', 'paulinabojorquez.com', 'Este sitio, en GitHub + Netlify.']
+    ],
+    portfolioTitle: 'Portafolio', portfolioIntro: 'Proyectos en vivo en los que trabajé. Da clic en una captura para abrir el sitio.', visit: 'visitar ↗', openSite: 'Abrir {host} en otra pestaña', shotOf: 'Captura de {host}',
+    projects: [
+      { host: 'lindero.ai', url: 'https://lindero.ai', img: '/img/portfolio/lindero.webp', when: '2026 – hoy', badge: 'En vivo',
+        what: 'IA para asesores inmobiliarios independientes en México', role: 'Cofundadora · Go-to-market, creativo y web',
+        did: ['Llevo el go-to-market: posicionamiento, estrategia de prospección en Muse y el registro de cada interacción con prospectos en HubSpot.', 'Dirección creativa y todos los textos del sitio.', 'Construí el sitio: diseñado en Claude Design, ilustraciones con OpenAI, código con Claude Code, publicado con GitHub + Vercel.'],
+        tools: ['Claude Design', 'Claude Code', 'OpenAI', 'Vercel', 'HubSpot', 'Muse'] },
+      { host: 'altogolfo.com', url: 'https://www.altogolfo.com', img: '/img/portfolio/altogolfo.webp', when: '2021 – hoy', badge: 'Sitio relanzado en 2026',
+        what: 'Empresa familiar de mariscos desde 1987 · almeja Chione silvestre del Alto Golfo de California', role: 'Cocreadora · Marca, comercial y web',
+        metric: ['0 → 30+', 'clientes en una nueva línea de negocio · ventas al doble'],
+        did: ['Registré la marca Alto Golfo en 2021 y dirigí el rebranding de Mariscos Meza con Salt & Pepper, un estudio de Ensenada.', 'Abrí una nueva línea de negocio de cero a más de 30 clientes y duplicamos las ventas.', 'Relancé el sitio: diseñado en Claude Design, construido con Claude Code, optimizado para buscadores y agentes de IA. Todos los textos son míos.', 'Dirigí la fotografía y el video con Irazoki Virgen Martínez.'],
+        essay: ['Un diminuto tsunami', 'Un texto que inspiró este proyecto, publicado originalmente en El Septentrión', 'https://www.altogolfo.com/blog/un-diminuto-tsunami/'],
+        tools: ['Claude Design', 'Claude Code', 'SEO + GEO', 'Branding', 'Copywriting'] }
     ],
     writingIntro: 'Notas de producto, GTM e IA aplicada. Por ahora, los posts completos viven en LinkedIn.',
     skillsTitle: 'Skills y educación',
@@ -150,6 +176,7 @@ const T = {
 };
 
 const ICONS = {
+  portfolio: `<svg viewBox="0 0 52 52" aria-hidden="true"><defs><linearGradient id="ip1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FD8C6"/><stop offset="1" stop-color="#2F9483"/></linearGradient></defs><ellipse cx="26" cy="48" rx="18" ry="2.6" fill="#000" opacity="0.18"/><path d="M5 14c0-2 1.5-3.5 3.5-3.5h11l3.5 4h20.5c2 0 3.5 1.5 3.5 3.5V41c0 2-1.5 3.5-3.5 3.5h-35C6.5 44.5 5 43 5 41z" fill="url(#ip1)" stroke="#2A2522"/><rect x="12" y="19" width="28" height="20" rx="2" fill="#FFF" stroke="#2A2522"/><rect x="12" y="19" width="28" height="5" rx="2" fill="#E4E1DA" stroke="#2A2522"/><circle cx="15.5" cy="21.5" r="1" fill="#FF7A5C"/><circle cx="18.5" cy="21.5" r="1" fill="#D7F26B"/><circle cx="21.5" cy="21.5" r="1" fill="#5FBFB5"/><rect x="15" y="27" width="10" height="9" fill="#5FBFB5"/><rect x="27" y="27" width="10" height="2" fill="#2A2522"/><rect x="27" y="31" width="8" height="2" fill="#B9BDB3"/><rect x="27" y="35" width="9" height="1.5" fill="#B9BDB3"/></svg>`,
   snake: `<svg viewBox="0 0 52 52" aria-hidden="true"><ellipse cx="26" cy="48" rx="18" ry="2.6" fill="#000" opacity="0.18"/><rect x="7" y="6" width="38" height="38" rx="6" fill="#17181C" stroke="#2A2522"/><g fill="#5FBFB5"><rect x="13" y="30" width="5" height="5"/><rect x="18" y="30" width="5" height="5"/><rect x="23" y="30" width="5" height="5"/><rect x="23" y="25" width="5" height="5"/><rect x="23" y="20" width="5" height="5"/><rect x="28" y="20" width="5" height="5"/></g><rect x="33" y="20" width="5" height="5" fill="#EEF0EA"/><rect x="34" y="12" width="4" height="4" fill="#FF7A5C"/></svg>`,
   about: `<svg viewBox="0 0 52 52" aria-hidden="true"><defs><radialGradient id="ia1" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#FFE9D2"/><stop offset="1" stop-color="#E0A07A"/></radialGradient><radialGradient id="ia2" cx="0.35" cy="0.25" r="0.9"><stop offset="0" stop-color="#7FE0CF"/><stop offset="1" stop-color="#1F6F6B"/></radialGradient><linearGradient id="ia3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A65A2E"/><stop offset="1" stop-color="#5A2A14"/></linearGradient></defs><ellipse cx="26" cy="48" rx="17" ry="2.8" fill="#000" opacity="0.18"/><path d="M14 21c0-8 5-13 12-13s12 5 12 13c0 6 2 9 3 13-3 1-6 0-7-3l-1-7H20l-1 7c-1 3-4 4-7 3 1-4 2-7 2-13z" fill="url(#ia3)" stroke="#2A2522" stroke-width="0.9" stroke-linejoin="round"/><path d="M11 46c0-9 6-15 15-15s15 6 15 15z" fill="url(#ia2)" stroke="#2A2522" stroke-width="1" stroke-linejoin="round"/><path d="M16 38c2-3 5-4.5 8-5" stroke="#FFF" stroke-width="2" stroke-linecap="round" opacity="0.6"/><circle cx="26" cy="21" r="9" fill="url(#ia1)" stroke="#2A2522" stroke-width="0.9"/><path d="M17 19c1-6 5-9 9-9s8 3 9 9c-3-3-6-4.5-9-4.5S20 16 17 19z" fill="url(#ia3)" stroke="#2A2522" stroke-width="0.8" stroke-linejoin="round"/><ellipse cx="22.5" cy="17" rx="2.6" ry="1.6" fill="#FFF" opacity="0.55"/></svg>`,
   impact: `<svg viewBox="0 0 52 52" aria-hidden="true"><defs><linearGradient id="ib1" x1="0" x2="1"><stop offset="0" stop-color="#7FD8C6"/><stop offset="1" stop-color="#2F9483"/></linearGradient><linearGradient id="ib2" x1="0" x2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#D9A21E"/></linearGradient><linearGradient id="ib3" x1="0" x2="1"><stop offset="0" stop-color="#FF8E73"/><stop offset="1" stop-color="#C23A22"/></linearGradient></defs><ellipse cx="27" cy="46.5" rx="20" ry="3" fill="#000" opacity="0.18"/><path d="M6 44h38" stroke="#2A2522" stroke-width="1.2"/><rect x="10" y="28" width="8" height="16" fill="url(#ib1)" stroke="#2A2522" stroke-width="0.8"/><path d="M10 28l4-3h8l-4 3z" fill="#B8F0E4" stroke="#2A2522" stroke-width="0.8" stroke-linejoin="round"/><path d="M18 28l4-3v16l-4 3z" fill="#1F6A5E" stroke="#2A2522" stroke-width="0.8" stroke-linejoin="round"/><rect x="21" y="20" width="8" height="24" fill="url(#ib2)" stroke="#2A2522" stroke-width="0.8"/><path d="M21 20l4-3h8l-4 3z" fill="#FFF1C2" stroke="#2A2522" stroke-width="0.8" stroke-linejoin="round"/><path d="M29 20l4-3v24l-4 3z" fill="#A87A10" stroke="#2A2522" stroke-width="0.8" stroke-linejoin="round"/><rect x="32" y="11" width="8" height="33" fill="url(#ib3)" stroke="#2A2522" stroke-width="0.8"/><path d="M32 11l4-3h8l-4 3z" fill="#FFC4B5" stroke="#2A2522" stroke-width="0.8" stroke-linejoin="round"/><path d="M40 11l4-3v33l-4 3z" fill="#8E2614" stroke="#2A2522" stroke-width="0.8" stroke-linejoin="round"/></svg>`,
@@ -178,7 +205,7 @@ function page(lang) {
   const url = `${SITE}/${lang}/`;
   const cvMail = `mailto:?subject=${encodeURIComponent(t.cvMailSubject)}&body=${encodeURIComponent(`${t.cvMailBody}\n${SITE}${CV_URL}`)}`;
   const ogAlt = lang === 'en' ? 'Paulina Bojórquez — Product, GTM & Business Operations. paulinabojorquez.com' : 'Paulina Bojórquez — Producto, GTM y operaciones de negocio. paulinabojorquez.com';
-  const iconOrder = ['about', 'impact', 'experience', 'building', 'writing', 'skills', 'book', 'cv'];
+  const iconOrder = ['about', 'impact', 'experience', 'portfolio', 'building', 'writing', 'skills', 'book', 'cv'];
   const person = {
     '@context': 'https://schema.org', '@type': 'Person', name: 'Paulina Bojórquez', url: SITE,
     image: `${SITE}/img/paulina-lofi.png`, jobTitle: 'Product, GTM & Business Operations',
@@ -273,6 +300,22 @@ ${win('impact', t, `<h3 class="title">${esc(t.impactTitle)}</h3>
   <div class="cards">${t.impact.map(([m, h, p, w]) => `<article class="card"><span class="metric">${esc(m)}</span><h4>${esc(h)}</h4><p>${esc(p)}</p><span class="where">${esc(w)}</span></article>`).join('')}</div>`)}
 ${win('experience', t, `<h3 class="title">${esc(t.nav.experience)}</h3><p class="lede">${esc(t.expIntro)}</p>
   <ol class="rows">${t.experience.map(([y, r, o, d, out]) => `<li><span class="when">${esc(y)}</span><span class="what"><strong>${esc(r)} <span class="org">· ${esc(o)}</span></strong><span class="desc">${esc(d)}</span>${out ? `<span class="outcome">${esc(out)}</span>` : ''}</span></li>`).join('')}</ol>`)}
+${win('portfolio', t, `<h3 class="title">${esc(t.portfolioTitle)}</h3><p class="lede">${esc(t.portfolioIntro)}</p>
+  <div class="projects">${t.projects.map((p) => `<article class="project">
+    <div class="project-side">
+      <a class="shot" href="${p.url}" target="_blank" rel="noopener" aria-label="${esc(t.openSite.replace('{host}', p.host))}"><span class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(p.host)}</span><b>${esc(t.visit)}</b></span><img src="${p.img}" alt="${esc(t.shotOf.replace('{host}', p.host))}" width="1120" height="700" loading="lazy"></a>
+      <span class="open">${esc(p.badge)}</span>
+      ${p.metric ? `<p class="project-metric"><span class="metric">${esc(p.metric[0])}</span> ${esc(p.metric[1])}</p>` : ''}
+    </div>
+    <div class="project-main">
+      <div class="project-head"><h4><a href="${p.url}" target="_blank" rel="noopener">${esc(p.host)}</a></h4><span class="when">${esc(p.when)}</span></div>
+      <p class="project-what">${esc(p.what)}</p>
+      <p class="headline">${esc(p.role)}</p>
+      <ul class="project-did">${p.did.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>
+      ${p.essay ? `<a class="essay" href="${p.essay[2]}" target="_blank" rel="noopener"><strong>“${esc(p.essay[0])}” ↗</strong><span>${esc(p.essay[1])}</span></a>` : ''}
+      <div class="chips">${p.tools.map((x) => `<span class="tag">${esc(x)}</span>`).join('')}</div>
+    </div>
+  </article>`).join('')}</div>`)}
 ${win('building', t, `<h3 class="title">${esc(t.buildingTitle)}</h3><p class="lede">${esc(t.buildingIntro)}</p>
   <ul class="rows">${t.building.map(([s, n, d]) => `<li><span class="when">${esc(s)}</span><span class="what"><strong>${esc(n)}</strong><span class="desc">${esc(d)}</span></span></li>`).join('')}</ul>`)}
 ${win('writing', t, `<h3 class="title">${esc(t.nav.writing)}</h3><p class="lede">${esc(t.writingIntro)}</p>
