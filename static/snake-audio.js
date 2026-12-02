@@ -4,7 +4,7 @@
   let ctx = null, master = null, noiseBuf = null;
   let on = false;
   try { on = localStorage.getItem('snake-sound') === 'on'; } catch (e) { /* storage blocked */ }
-  let playing = false, sched = null, nextT = 0, step = 0;
+  let playing = false, wanted = false, sched = null, nextT = 0, step = 0;
   const E8 = 60 / 150 / 2;
   const CHORDS = [[57, [69, 72, 76]], [53, [65, 69, 72]], [48, [67, 72, 76]], [55, [67, 71, 74]]];
   const LEAD = [76, 79, 81, 79, 76, 74, 72, 74, 72, 69, 72, 74, 76, 74, 72, 71];
@@ -65,8 +65,10 @@
 
   function startMusic() {
     if (!on || playing) return;
+    wanted = true;
     ensure().then(() => {
-      if (!on || playing || !ctx) return;
+      // the game may have paused or ended while the audio was starting up
+      if (!on || !wanted || playing || !ctx) return;
       playing = true;
       nextT = ctx.currentTime + 0.05;
       clearInterval(sched);
@@ -74,6 +76,7 @@
     });
   }
   function stopMusic() {
+    wanted = false;
     playing = false;
     clearInterval(sched);
     sched = null;
