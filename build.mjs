@@ -16,6 +16,7 @@ const CV_PAGES = 3;
 const STARTUP_NAME = 'Lindero';
 
 const posts = [
+  { date: '2026-12-11', lang: 'EN', title: 'My AI career copilot doesn\'t go easy on me', href: 'https://www.linkedin.com/feed/update/urn:li:share:7537241364175155201' },
   { date: '2026-12-02', lang: 'EN', title: 'Books vs toolbox', href: 'https://www.linkedin.com/feed/update/urn:li:share:7533972116707323904' },
   { date: '2026-11-30', lang: 'EN', title: 'Is your media agency failing your B2B SaaS startup?', href: 'https://www.linkedin.com/feed/update/urn:li:share:7533283474137419776' },
   { date: '2026-11-27', lang: 'EN', title: 'In order to go fast, first you need to go deep', href: 'https://www.linkedin.com/feed/update/urn:li:share:7532175392644837376' },
@@ -73,6 +74,7 @@ const T = {
       { host: 'github.com/paulina-a11y/jobsy-daisy', url: 'https://github.com/paulina-a11y/jobsy-daisy', img: '/img/portfolio/jobsy-daisy.webp', when: '2026', badge: 'Open source',
         what: 'A free AI job-search copilot for Claude · for getting back up after a layoff', role: 'Creator · Product, design & code',
         did: ['Built it from my own job search: every module comes from something that worked, every rule from a correction along the way.', 'Career strategy first, then CV, tracker, interview practice with scored voice answers, debriefs and offers. It never invents a fact and never sends a message.', 'Packaged as a Claude skill and a Claude Code plugin, with a pixel daisy designed in Claude Design. Open source under MIT.'],
+        essay: ['My AI career copilot doesn\'t go easy on me', 'The LinkedIn post where I launched it', 'https://www.linkedin.com/feed/update/urn:li:share:7537241364175155201'],
         tools: ['Claude', 'Claude Code', 'Claude Design', 'Agent Skills', 'GitHub'] },
       { host: 'lindero.ai', url: 'https://lindero.ai', img: '/img/portfolio/lindero.webp', when: '2026 – now', badge: 'Live',
         what: 'AI for independent real estate agents in Mexico', role: 'Co-founder · Go-to-market, creative & web',
@@ -152,6 +154,7 @@ const T = {
       { host: 'github.com/paulina-a11y/jobsy-daisy', url: 'https://github.com/paulina-a11y/jobsy-daisy', img: '/img/portfolio/jobsy-daisy.webp', when: '2026', badge: 'Código abierto',
         what: 'Copiloto de IA gratuito para buscar trabajo, dentro de Claude · para levantarse después de un despido', role: 'Creadora · Producto, diseño y código',
         did: ['Lo construí desde mi propia búsqueda de trabajo: cada módulo viene de algo que funcionó y cada regla de una corrección en el camino.', 'Primero la estrategia de carrera; luego CV, tracker, práctica de entrevistas con respuestas por voz calificadas, debriefs y ofertas. Nunca inventa un dato ni envía un mensaje.', 'Empaquetado como skill de Claude y plugin de Claude Code, con una daisy pixel diseñada en Claude Design. Código abierto con licencia MIT.'],
+        essay: ['My AI career copilot doesn\'t go easy on me', 'El post de LinkedIn con el que la lancé', 'https://www.linkedin.com/feed/update/urn:li:share:7537241364175155201'],
         tools: ['Claude', 'Claude Code', 'Claude Design', 'Agent Skills', 'GitHub'] },
       { host: 'lindero.ai', url: 'https://lindero.ai', img: '/img/portfolio/lindero.webp', when: '2026 – hoy', badge: 'En vivo',
         what: 'IA para asesores inmobiliarios independientes en México', role: 'Cofundadora · Go-to-market, creativo y web',
