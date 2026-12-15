@@ -70,6 +70,10 @@ const T = {
     ],
     portfolioTitle: 'Portfolio', portfolioIntro: 'things that are live, so you can click around and judge for yourself.', visit: 'visit ↗', openSite: 'Open {host} in a new tab', shotOf: 'Screenshot of {host}',
     projects: [
+      { host: 'github.com/paulina-a11y/jobsy-daisy', url: 'https://github.com/paulina-a11y/jobsy-daisy', img: '/img/portfolio/jobsy-daisy.webp', when: '2026', badge: 'Open source',
+        what: 'A free AI job-search copilot for Claude · for getting back up after a layoff', role: 'Creator · Product, design & code',
+        did: ['Built it from my own job search: every module comes from something that worked, every rule from a correction along the way.', 'Career strategy first, then CV, tracker, interview practice with scored voice answers, debriefs and offers. It never invents a fact and never sends a message.', 'Packaged as a Claude skill and a Claude Code plugin, with a pixel daisy designed in Claude Design. Open source under MIT.'],
+        tools: ['Claude', 'Claude Code', 'Claude Design', 'Agent Skills', 'GitHub'] },
       { host: 'lindero.ai', url: 'https://lindero.ai', img: '/img/portfolio/lindero.webp', when: '2026 – now', badge: 'Live',
         what: 'AI for independent real estate agents in Mexico', role: 'Co-founder · Go-to-market, creative & web',
         did: ['Own go-to-market: positioning, prospecting strategy in Muse and every prospect interaction tracked in HubSpot.', 'Creative direction and every line of copy on the site.', 'Built the site myself: designed in Claude Design, illustrations with OpenAI, code with Claude Code, shipped on GitHub + Vercel.'],
@@ -145,6 +149,10 @@ const T = {
     ],
     portfolioTitle: 'Portafolio', portfolioIntro: 'cosas que están en vivo, para que les des clic y juzgues tú.', visit: 'visitar ↗', openSite: 'Abrir {host} en otra pestaña', shotOf: 'Captura de {host}',
     projects: [
+      { host: 'github.com/paulina-a11y/jobsy-daisy', url: 'https://github.com/paulina-a11y/jobsy-daisy', img: '/img/portfolio/jobsy-daisy.webp', when: '2026', badge: 'Código abierto',
+        what: 'Copiloto de IA gratuito para buscar trabajo, dentro de Claude · para levantarse después de un despido', role: 'Creadora · Producto, diseño y código',
+        did: ['Lo construí desde mi propia búsqueda de trabajo: cada módulo viene de algo que funcionó y cada regla de una corrección en el camino.', 'Primero la estrategia de carrera; luego CV, tracker, práctica de entrevistas con respuestas por voz calificadas, debriefs y ofertas. Nunca inventa un dato ni envía un mensaje.', 'Empaquetado como skill de Claude y plugin de Claude Code, con una daisy pixel diseñada en Claude Design. Código abierto con licencia MIT.'],
+        tools: ['Claude', 'Claude Code', 'Claude Design', 'Agent Skills', 'GitHub'] },
       { host: 'lindero.ai', url: 'https://lindero.ai', img: '/img/portfolio/lindero.webp', when: '2026 – hoy', badge: 'En vivo',
         what: 'IA para asesores inmobiliarios independientes en México', role: 'Cofundadora · Go-to-market, creativo y web',
         did: ['Llevo el go-to-market: posicionamiento, estrategia de prospección en Muse y el registro de cada interacción con prospectos en HubSpot.', 'Dirección creativa y todos los textos del sitio.', 'Construí el sitio: diseñado en Claude Design, ilustraciones con OpenAI, código con Claude Code, publicado con GitHub + Vercel.'],
@@ -432,6 +440,10 @@ ${t.experience.map(([y, r, o, d, out]) => `- ${md(y)} · ${md(r)}, ${md(o)}. ${m
 ## What I'm building
 
 ${t.building.map(([st, n, d]) => `- ${md(n)} (${md(st)}): ${md(d)}`).join('\n')}
+
+## Portfolio
+
+${t.projects.map((p) => `- [${md(p.host)}](${p.url}) (${md(p.when)}, ${md(p.badge)}): ${md(p.what)}. ${md(p.role)}.${p.metric ? ' ' + md(p.metric.join(': ')) + '.' : ''} ${p.did.map(md).join(' ')}`).join('\n')}
 
 ## Skills
 
